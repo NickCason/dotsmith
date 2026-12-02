@@ -153,6 +153,24 @@ test('checker: cancel rejects queued work', async () => {
   await assert.rejects(first, /cancelled/);
 });
 
+test('checker: a registry that keeps refusing is rested; names fall back to DNS-only "likely"', async () => {
+  let requests = 0;
+  const checker = createChecker({
+    dns: async () => 'nxdomain',
+    rdapBase: () => 'https://rdap.quota.example/',
+    split: (d) => splitDomain(data, d),
+    fetch: async () => (requests++, { status: 403, headers: { get: () => null } }),
+    presets: { 'rdap.quota.example': { capacity: 50, rate: 1000, concurrency: 4 } },
+    backoffMs: 1,
+  });
+  const results = await Promise.all(['ab.us', 'cd.us', 'ef.us', 'gh.us', 'ij.us'].map((d) => checker.check(d)));
+  assert.ok(results.every((r) => r.status === STATUS.LIKELY && /rate-limiting/.test(r.note)), JSON.stringify(results[0]));
+  assert.ok(requests <= 8, `stopped asking after repeated refusals (${requests} requests)`);
+  const later = await checker.check('kl.us');
+  assert.equal(later.status, STATUS.LIKELY);
+  assert.ok(requests <= 8, 'a rested registry is not asked again');
+});
+
 test('HostGate: first come, first served within the rate', async () => {
   const g = new HostGate({ capacity: 2, rate: 20, concurrency: 1 });
   const order = [];

@@ -23,7 +23,7 @@ const TTL = {
   available: 6 * 3600e3,
   premium: 6 * 3600e3,
   open: 6 * 3600e3,
-  likely: 2 * 3600e3,
+  likely: 20 * 60e3,
   reserved: 3 * 86400e3,
   taken: 3 * 86400e3,
   blocked: 7 * 86400e3,
@@ -87,17 +87,38 @@ export function dohLookup(fetchImpl = globalThis.fetch, endpoints = ['https://cl
 
 /**
  * Per-registry politeness: a token bucket plus a concurrency cap. Rates halve on a
- * 429 (or, in browsers, the CORS-less network error a 429 turns into) and creep back
- * up on success. Google's RDAP allows a burst of ~10 then ~0.5 requests/s (measured
- * 2026-12-02), so it gets its own preset.
+ * 429/403 (or, in browsers, the CORS-less network error those turn into) and creep
+ * back up on success. After repeated refusals a registry is left alone for a while
+ * (`exhaustedUntil`) and names on it fall back to DNS-only "likely".
+ * Measured 2026-12-02: Google's RDAP allows a burst of ~10 then ~0.5 requests/s;
+ * rdap.nic.us answers 403 "Number of allowed queries exceeded" after a short burst.
  */
 export const HOST_PRESETS = {
   'pubapi.registry.google': { capacity: 6, rate: 0.4, concurrency: 2 },
+  'rdap.nic.us': { capacity: 3, rate: 0.2, concurrency: 1 },
+  'rdap.registry.co': { capacity: 4, rate: 0.3, concurrency: 1 },
 };
+
+export const REST_MS = 5 * 60 * 1000;
 
 export class HostGate {
   constructor({ capacity = 6, rate = 2, concurrency = 3 } = {}) {
-    Object.assign(this, { capacity, tokens: capacity, rate, maxRate: rate, minRate: Math.min(rate, 0.25), concurrency, active: 0, last: Date.now(), pausedUntil: 0, queue: [], timer: null });
+    Object.assign(this, { capacity, tokens: capacity, rate, maxRate: rate, minRate: Math.min(rate, 0.25), concurrency, active: 0, last: Date.now(), pausedUntil: 0, queue: [], timer: null, strikes: 0, exhaustedUntil: 0 });
+  }
+  get exhausted() {
+    return this.exhaustedUntil > Date.now();
+  }
+  /** Count a refusal; after enough in a row, rest the registry. Returns true when resting. */
+  strike() {
+    if (++this.strikes < 6) return false;
+    this.strikes = 0;
+    this.exhaustedUntil = Date.now() + REST_MS;
+    // Let everyone still queued through at once; they see `exhausted` and skip the request.
+    for (const w of this.queue.splice(0)) {
+      this.active++;
+      w.resolve();
+    }
+    return true;
   }
   refill() {
     const now = Date.now();
@@ -136,6 +157,7 @@ export class HostGate {
     this.pump();
   }
   ok() {
+    this.strikes = 0;
     this.rate = Math.min(this.maxRate, this.rate * 1.1);
   }
   limited(ms) {
@@ -160,7 +182,7 @@ export class HostGate {
  * @param {{get: Function, set: Function}} [opts.cache]
  * @param {typeof fetch} [opts.fetch]
  */
-export function createChecker({ dns, rdapBase, split, cf = null, cache = null, fetch: fetchImpl = globalThis.fetch, dnsConcurrency = 12, headers = {}, presets = HOST_PRESETS }) {
+export function createChecker({ dns, rdapBase, split, cf = null, cache = null, fetch: fetchImpl = globalThis.fetch, dnsConcurrency = 12, headers = {}, presets = HOST_PRESETS, backoffMs = 1500 }) {
   const dnsPool = new Pool(dnsConcurrency);
   const gates = new Map();
   const inflight = new Map();
@@ -176,27 +198,31 @@ export function createChecker({ dns, rdapBase, split, cf = null, cache = null, f
   async function rdap(base, domain, ep) {
     const g = gate(new URL(base).host);
     for (let attempt = 0; attempt < 4; attempt++) {
+      if (g.exhausted) return 'rate-limited';
       await g.acquire(ep);
       try {
+        if (g.exhausted) return 'rate-limited';
         const res = await fetchImpl(`${base}domain/${domain}`, { headers: { accept: 'application/rdap+json', ...headers } });
         if (res.status === 200 || res.status === 404) {
           g.ok();
           return res.status;
         }
-        if (res.status === 429 || res.status >= 500) {
+        if (res.status === 429 || res.status === 403 || res.status >= 500) {
           const ra = Number(res.headers.get('retry-after'));
-          g.limited(ra > 0 ? ra * 1000 : 1500 * (attempt + 1));
+          g.limited(ra > 0 ? ra * 1000 : backoffMs * (res.status === 403 ? 4 : 1) * (attempt + 1));
+          if (g.strike()) return 'rate-limited';
           continue;
         }
         return res.status;
       } catch {
-        // In browsers a 429 without CORS headers surfaces as a network error.
-        g.limited(1500 * (attempt + 1));
+        // In browsers a 429/403 without CORS headers surfaces as a network error.
+        g.limited(backoffMs * (attempt + 1));
+        if (g.strike()) return 'rate-limited';
       } finally {
         g.release();
       }
     }
-    return 'error';
+    return 'rate-limited';
   }
 
   async function viaRegistry(domain, tld, ep, onPartial) {
@@ -219,9 +245,8 @@ export function createChecker({ dns, rdapBase, split, cf = null, cache = null, f
     alive(ep);
     if (code === 200) return { status: STATUS.TAKEN, via: 'rdap' };
     if (code === 404) return { status: STATUS.OPEN, via: 'rdap' };
-    return d === 'nxdomain'
-      ? { status: STATUS.LIKELY, via: 'dns', note: `no DNS delegation; registry lookup failed (${code})` }
-      : { status: STATUS.UNKNOWN, via: 'dns', note: `DNS ${d}, RDAP ${code}` };
+    const why = code === 'rate-limited' ? 'the registry is rate-limiting lookups right now' : `registry lookup failed (${code})`;
+    return d === 'nxdomain' ? { status: STATUS.LIKELY, via: 'dns', note: `no DNS delegation; ${why}` } : { status: STATUS.UNKNOWN, via: 'dns', note: `DNS ${d}; ${why}` };
   }
 
   async function check(domain, ep, onPartial) {
