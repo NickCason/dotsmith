@@ -1009,12 +1009,14 @@ function renderTally() {
   let confirming = 0;
   let taken = 0;
   let premium = 0;
+  let avail = 0;
   for (const it of items) {
     const r = state.res.get(it.domain);
     if (!r) continue;
     answered++;
     if (r.status === 'premium') premium++;
     else if (isGood(r.status)) good++;
+    if (r.status === 'available') avail++;
     if (r.pending) confirming++;
     if (r.status === 'taken') taken++;
   }
@@ -1023,8 +1025,15 @@ function renderTally() {
   const snap = state.data.cf;
   const knowsPremium = cfLive || !!snap;
   const waiting = confirming ? ` Registries are still confirming ${confirming.toLocaleString()}.` : '';
-  const strong = h('strong', {}, plural(good, 'name'));
-  const what = cfLive ? 'available at the standard price' : knowsPremium ? 'look buyable at the standard price' : 'look unregistered';
+  // Cloudflare-confirmed names (live, or in the snapshot) are "available"; the rest are only
+  // known to be unregistered, so their price isn't confirmed.
+  const unconfirmed = good - avail;
+  const strong = h('strong', {}, plural(cfLive || (snap && avail) ? avail || good : good, 'name'));
+  const what = cfLive
+    ? 'available at the standard price'
+    : snap && avail
+      ? `available at the standard price${unconfirmed ? `, plus ${unconfirmed.toLocaleString()} unregistered (price not confirmed)` : ''}`
+      : 'look unregistered';
   const extra = `${taken.toLocaleString()} taken${knowsPremium ? `, ${premium.toLocaleString()} premium` : ''}`;
   if (!total) count.textContent = '';
   else if (answered >= total) count.replaceChildren(strong, ` ${what}, out of ${total.toLocaleString()}: ${extra}.${waiting}`);
