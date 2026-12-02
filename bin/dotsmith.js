@@ -158,7 +158,7 @@ function printTable(out) {
   console.error(c(90, `\n${bits.join(' · ')}${rows.some((r) => r.price?.promo) ? ' · * first-year promo' : ''}`));
   for (const wmsg of out.warnings) console.error(c(33, `! ${wmsg}`));
   if (!out.cloudflareLive && rows.some((r) => r.status === 'open')) {
-    console.error(c(90, '"open" = no registration at the registry. Short names can still be premium; Cloudflare shows the price at checkout.'));
+    console.error(c(90, '"open" = no registration at the registry. Short names can still be premium; only the signed-in Cloudflare cart shows the real price.'));
   }
 }
 

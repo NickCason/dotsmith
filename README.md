@@ -18,7 +18,7 @@ The same engine runs in the browser, as a CLI, and as an MCP server, so Claude c
 2. **RDAP**: the extension's own registry is asked directly (IANA's RDAP bootstrap, plus hand-checked servers for `.io`, `.co`, `.me`, `.us`, `.ac` and `.sh`). 200 means registered; 404 means no registration.
 3. **Cloudflare Registrar API** (optional; CLI, MCP and `serve` only): an authoritative check that also knows premium and registry-reserved names, and quotes live prices for standard ones.
 
-Without step 3, **open** means the registry has no registration. Registries still price many short or common names as premium, or hold them back, and only the registrar's checkout shows that. Rows for one- and two-letter names say so. *See price* opens Cloudflare's own search for the name.
+Without step 3, **open** means the registry has no registration. Registries still price many short or common names as premium, or hold them back, and only the registrar's checkout shows that. Rows for one- and two-letter names say so. *On Cloudflare* opens Cloudflare's own search for the name. That search is built from cached data, so it can show the standard price for a name the registry prices as premium. The signed-in cart runs the live registry check, and its price is the real one. A registry premium costs the same at every registrar (more, where they mark it up), so shopping around doesn't lower it.
 
 Registries rate-limit RDAP. Google's registry, which runs `.ing`, `.dev`, `.app` and others, allows a short burst and then about one lookup every two seconds. dotsmith queues lookups per registry, first come first served, so the best-ranked names confirm first. Until a registry answers, a name with no DNS shows as **likely open** (a hollow green ring).
 

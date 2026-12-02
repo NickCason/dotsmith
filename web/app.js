@@ -702,7 +702,7 @@ function rowEl(it, i) {
       'span',
       { class: 'acts' },
       h('button', { type: 'button', class: 'star', 'aria-pressed': saved ? 'true' : 'false', 'aria-label': `${saved ? 'Unsave' : 'Save'} ${it.domain}`, onclick: (e) => toggleSave(it, e.currentTarget) }, saved ? '★' : '☆'),
-      it.cf !== false ? h('a', { class: 'buy', href: cfUrl(it.domain), target: '_blank', rel: 'noopener' }, 'See price') : null,
+      it.cf !== false ? h('a', { class: 'buy', href: cfUrl(it.domain), target: '_blank', rel: 'noopener' }, 'On Cloudflare') : null,
     ),
   );
   state.rows.set(it.domain, li);
@@ -812,9 +812,9 @@ function detailEl(it) {
     wait: `${d} hasn't been checked yet.`,
     checking: `Checking ${d} now.`,
     likely: `${d} has no DNS records, so it's probably unregistered. Its registry hasn't confirmed yet.`,
-    open: `Nobody has registered ${d}: its registry has no record of it. The registry can still price it as premium or hold it back; Cloudflare shows the final price at checkout.`,
+    open: `Nobody has registered ${d}: its registry has no record of it. The registry can still price it as premium or hold it back. Cloudflare's search page can show the standard price for a premium name; the price in your signed-in cart is the real one.`,
     available: `Cloudflare can register ${d} right now.`,
-    premium: `${d} is available at a premium price set by the registry. Cloudflare shows it at checkout.`,
+    premium: `${d} is available at a premium price set by the registry, the same at every registrar. Your signed-in Cloudflare cart shows it.`,
     reserved: `${d} isn't registered, but the registry won't sell it.`,
     taken: `${d} is registered.`,
     blocked: `The .${it.tld} registry isn't taking new registrations.`,
@@ -828,7 +828,7 @@ function detailEl(it) {
   const via = r && r.status !== 'checking' ? { dns: 'from DNS', rdap: `from the registry (${t?.rdap ? new URL(t.rdap).host : 'RDAP'})`, cloudflare: "from Cloudflare's registrar" }[String(r.via).split('+')[0]] : null;
   const wordLine = it.word ? `${it.word}: ${commonness(it.z)} word (Zipf ${(it.z / 10).toFixed(1)}).` : null;
   const links = [
-    it.cf !== false ? h('a', { href: cfUrl(d), target: '_blank', rel: 'noopener' }, 'See price on Cloudflare') : null,
+    it.cf !== false ? h('a', { href: cfUrl(d), target: '_blank', rel: 'noopener' }, 'Open on Cloudflare') : null,
     t?.rdap ? h('a', { href: `${t.rdap}domain/${d}`, target: '_blank', rel: 'noopener' }, 'Registry record') : null,
     h('a', { href: `https://lookup.icann.org/en/lookup?name=${encodeURIComponent(d)}`, target: '_blank', rel: 'noopener' }, 'ICANN lookup'),
     h('button', { type: 'button', class: 'linkish', onclick: () => copy(d) }, 'Copy name'),
@@ -1012,7 +1012,7 @@ function openSaved() {
       h(
         'span',
         { class: 'row-actions' },
-        s.cf !== false ? h('a', { href: cfUrl(s.domain), target: '_blank', rel: 'noopener' }, 'See price') : null,
+        s.cf !== false ? h('a', { href: cfUrl(s.domain), target: '_blank', rel: 'noopener' }, 'On Cloudflare') : null,
         h(
           'button',
           {
