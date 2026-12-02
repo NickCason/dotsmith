@@ -80,22 +80,43 @@ async function main() {
   const iana = ianaText.split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.trim().toLowerCase());
   const rdapMap = { ...boot.map, ...RDAP_OVERRIDES };
 
+  // Prices that came from Cloudflare's own API (a --cf run) beat the community list
+  // unless the community entry is newer: CI refreshes without a token and must not
+  // roll them back.
+  let prev = {};
+  try {
+    prev = JSON.parse(await readFile(path.join(DATA, 'tlds.json'), 'utf8')).tlds || {};
+  } catch {}
   const tlds = {};
   for (const [name, p] of Object.entries(prices)) {
     const tld = name.toLowerCase();
     const top = tld.split('.').pop();
+    const old = prev[tld];
+    const keep = old?.cf === 'api' && old.seen && (!p.updatedAt || old.seen >= p.updatedAt);
     tlds[tld] = {
-      reg: round(p.registration),
-      renew: round(p.renewal),
-      seen: p.updatedAt || null,
+      reg: keep ? old.reg : round(p.registration),
+      renew: keep ? old.renew : round(p.renewal),
+      seen: keep ? old.seen : p.updatedAt || null,
       rdap: rdapMap[top] || null,
-      ...(RESTRICTED[top] ? { note: RESTRICTED[top].note, ...(RESTRICTED[top].gate ? { gate: true } : {}) } : {}),
-      ...(ADULT.has(tld) ? { adult: true } : {}),
+      ...(old?.cf ? { cf: old.cf } : {}),
     };
+  }
+  // Extensions Cloudflare listed that the community list lacks (.art, .eat, ...).
+  for (const [tld, old] of Object.entries(prev)) {
+    if (!tlds[tld] && old.cf && old.cf !== 'not-listed') tlds[tld] = { ...old, rdap: rdapMap[tld.split('.').pop()] || old.rdap || null };
   }
 
   let cfInfo = null;
   if (useCf) cfInfo = await refreshFromCloudflare(tlds, rdapMap);
+  // Flags for every entry, including extensions only Cloudflare's own list had.
+  for (const [tld, entry] of Object.entries(tlds)) {
+    const top = tld.split('.').pop();
+    if (RESTRICTED[top]) {
+      entry.note = RESTRICTED[top].note;
+      if (RESTRICTED[top].gate) entry.gate = true;
+    }
+    if (ADULT.has(tld)) entry.adult = true;
+  }
 
   const sorted = Object.fromEntries(Object.entries(tlds).sort(([a], [b]) => a.localeCompare(b)));
   const out = {

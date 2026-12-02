@@ -591,6 +591,11 @@ main {
   font-weight: 400;
 }
 
+.price.premium-price {
+  color: var(--premium-ink);
+  font-weight: 600;
+}
+
 .meta {
   color: var(--ink-2);
   min-width: 0;

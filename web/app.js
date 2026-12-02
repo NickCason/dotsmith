@@ -93,7 +93,7 @@ function readURL() {
   const q = new URLSearchParams(location.search);
   const m = q.get('m');
   if (m && MODE_DEFAULTS[m]) state.mode = m;
-  if (q.get('v') === 'all') state.view = 'all';
+  if (['all', 'premium'].includes(q.get('v'))) state.view = q.get('v');
   const o = {};
   for (const [key, [name, kind]] of Object.entries(PARAMS)) {
     if (!q.has(key)) continue;
@@ -111,7 +111,7 @@ function readURL() {
 function writeURL() {
   const q = new URLSearchParams();
   if (state.mode !== 'hacks') q.set('m', state.mode);
-  if (state.view === 'all') q.set('v', 'all');
+  if (state.view !== 'open') q.set('v', state.view);
   const base = { ...DEFAULTS, ...MODE_DEFAULTS[state.mode] };
   const o = state.opts[state.mode];
   for (const [key, [name, kind]] of Object.entries(PARAMS)) {
@@ -641,7 +641,9 @@ function measure() {
 const visible = (it) => {
   if (state.view === 'all') return true;
   const r = state.res.get(it.domain);
-  return !!r && isGood(r.status);
+  if (!r) return false;
+  if (state.view === 'premium') return r.status === 'premium';
+  return isGood(r.status) && r.status !== 'premium';
 };
 
 function statusOf(it) {
@@ -710,6 +712,8 @@ function rowEl(it, i) {
 }
 
 function priceEl(it, r) {
+  // A premium name costs the registry's price, which only Cloudflare's checkout shows.
+  if (r?.status === 'premium' && !r.price) return h('span', { class: 'price premium-price' }, 'at checkout');
   const p = r?.price || (it.reg != null ? { reg: it.reg, renew: it.renew } : null);
   if (!p) return h('span', { class: 'price' }, '—');
   return h('span', { class: 'price' }, fmt(p.reg), p.renew != null && p.renew !== p.reg ? h('small', {}, `then ${fmt(p.renew)}/yr`) : null);
@@ -854,7 +858,7 @@ async function recheck(it) {
 
 function startRun() {
   const items = state.gen.items;
-  state.run = { id: (state.run.id || 0) + 1, next: 0, inflight: 0, started: 0, settled: 0, budget: state.mode === 'list' ? Infinity : AUTO_CHECKS, paused: false, done: !items.length, queued: new Set() };
+  state.run = { id: (state.run.id || 0) + 1, next: 0, inflight: 0, started: 0, settled: 0, budget: state.mode === 'list' ? Infinity : state.checkMode === 'cloudflare' ? AUTO_CHECKS * 5 : AUTO_CHECKS, paused: false, done: !items.length, queued: new Set() };
   pump();
   renderTally();
 }
@@ -924,21 +928,29 @@ function renderTally() {
   let answered = 0;
   let confirming = 0;
   let taken = 0;
+  let premium = 0;
   for (const it of items) {
     const r = state.res.get(it.domain);
     if (!r) continue;
     answered++;
-    if (isGood(r.status)) good++;
+    if (r.status === 'premium') premium++;
+    else if (isGood(r.status)) good++;
     if (r.pending) confirming++;
     if (r.status === 'taken') taken++;
   }
   const count = $('#count');
-  const live = state.checkMode === 'cloudflare' ? ' Prices and premium flags come live from Cloudflare.' : '';
+  const cfLive = state.checkMode === 'cloudflare';
   const waiting = confirming ? ` Registries are still confirming ${confirming.toLocaleString()}.` : '';
   const strong = h('strong', {}, plural(good, 'name'));
+  const what = cfLive ? 'available at the standard price' : 'look unregistered';
+  const extra = `${taken.toLocaleString()} taken${cfLive ? `, ${premium.toLocaleString()} premium` : ''}`;
   if (!total) count.textContent = '';
-  else if (answered >= total) count.replaceChildren(strong, ` of ${total.toLocaleString()} look unregistered; ${taken.toLocaleString()} are taken.${waiting}${live}`);
-  else count.replaceChildren(strong, ` look unregistered so far. Checked ${answered.toLocaleString()} of ${total.toLocaleString()}: ${taken.toLocaleString()} taken${run.paused ? ', paused' : ''}.${waiting}${live}`);
+  else if (answered >= total) count.replaceChildren(strong, ` ${what}, out of ${total.toLocaleString()}: ${extra}.${waiting}`);
+  else count.replaceChildren(strong, ` ${what} so far. Checked ${answered.toLocaleString()} of ${total.toLocaleString()}: ${extra}${run.paused ? ', paused' : ''}.${waiting}`);
+  const seg = $('.seg button[data-view="open"]');
+  seg.textContent = cfLive ? 'Buyable' : 'Unregistered';
+  $('.seg button[data-view="premium"]').hidden = !cfLive;
+  if (cfLive) $('#legend-open').replaceChildren(h('span', { class: 'dot s-open' }), 'Available: Cloudflare can register it now at the price shown (checked live).');
   $('#caveat').textContent =
     state.checkMode === 'cloudflare'
       ? 'Checked live with Cloudflare: “available” names cost the price shown, and premium names are marked.'

@@ -36,6 +36,7 @@ Output
   -n, --limit 50        results to show
       --sort common|short|price|alpha|tld
       --all             include taken names
+      --premium         include registry-premium names (skipped by default: they cost far more)
       --no-check        list candidates without checking
       --max-checks 400  most candidates to check   --budget 60  seconds to spend
       --json            machine-readable output
@@ -54,7 +55,7 @@ Examples
 `;
 
 const ALIASES = { w: 'word', l: 'label', e: 'ext', p: 'max-price', z: 'min-zipf', n: 'limit', s: 'source', h: 'help' };
-const BOOLS = new Set(['extras', 'adult', 'restricted', 'all', 'check', 'json', 'cf', 'fresh', 'help', 'color']);
+const BOOLS = new Set(['extras', 'adult', 'restricted', 'all', 'check', 'json', 'cf', 'fresh', 'help', 'color', 'premium']);
 
 function parseArgs(argv) {
   const pos = [];
@@ -110,6 +111,7 @@ function toSearch(cmd, pos, o) {
     limit: 100000,
     want: Number(o.limit) || 50,
     showTaken: !!o.all,
+    premium: !!o.premium,
     check: o.check !== false,
     maxChecks: o['max-checks'] ?? 400,
     budgetMs: (Number(o.budget) || 60) * 1000,
@@ -147,13 +149,14 @@ function printTable(out) {
     const pad = ' '.repeat(Math.max(1, w - r.domain.length + 2));
     const word = { open: 'unregistered', likely: 'probably' }[r.status] || r.status;
     const st = r.status ? c(COLOR[r.status] || 0, word.padEnd(12)) : c(90, 'unchecked'.padEnd(12));
-    const price = r.price ? `$${fmt(r.price.first_year)}${r.price.renewal !== r.price.first_year ? `/$${fmt(r.price.renewal)}` : ''}${r.price.promo ? '*' : ''}` : c(90, 'no CF price');
+    const price = typeof r.price === 'string' ? c(33, 'at checkout') : r.price ? `$${fmt(r.price.first_year)}${r.price.renewal !== r.price.first_year ? `/$${fmt(r.price.renewal)}` : ''}${r.price.promo ? '*' : ''}` : c(90, 'no CF price');
     const extra = [r.commonness ? c(90, r.commonness) : '', r.kind ? c(90, r.kind) : '', r.cloudflare ? c(33, r.cloudflare) : '', r.eligibility ? c(33, r.eligibility) : '', r.hint ? c(35, r.hint) : '', r.note ? c(90, r.note) : '']
       .filter(Boolean)
       .join('  ');
     console.log(`${dom}${pad}${st} ${price.padEnd(tty ? 14 : 14)} ${extra}`);
   }
   const bits = [`${out.candidates.toLocaleString()} candidates on ${out.extensions} extension${out.extensions === 1 ? '' : 's'}`, `${out.checked} checked`, `${out.found} unregistered`];
+  if (out.premium_skipped) bits.push(`${out.premium_skipped} premium skipped (--premium to list)`);
   if (out.timedOut) bits.push('stopped at time budget');
   if (out.cloudflareLive) bits.push('Cloudflare live');
   console.error(c(90, `\n${bits.join(' · ')}${rows.some((r) => r.price?.promo) ? ' · * first-year promo' : ''}`));

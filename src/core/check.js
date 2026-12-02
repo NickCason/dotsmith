@@ -274,10 +274,16 @@ export function createChecker({ dns, rdapBase, split, cf = null, cache = null, f
         res = { status: STATUS.PREMIUM, via: 'cloudflare', tier: 'premium', note: 'premium: price shown at Cloudflare checkout' };
         if (cfRow.pricing) res.price = { reg: Number(cfRow.pricing.registration_cost), renew: Number(cfRow.pricing.renewal_cost), currency: cfRow.pricing.currency };
       } else if (cfRow.reason === 'domain_unavailable') {
-        const reg = await viaRegistry(domain, parts.tld, ep);
-        res = reg.status === STATUS.OPEN || reg.status === STATUS.LIKELY
-          ? { status: STATUS.RESERVED, via: 'cloudflare', note: 'not registered, but the registry is not selling it' }
-          : { status: STATUS.TAKEN, via: reg.via === 'rdap' || reg.via === 'dns' ? `cloudflare+${reg.via}` : 'cloudflare' };
+        // Registered, or held back by the registry. DNS tells the two apart well enough,
+        // without spending a rate-limited registry lookup on a name nobody can buy.
+        let d = 'error';
+        try {
+          d = await dnsPool.run(() => dns(domain));
+        } catch {}
+        alive(ep);
+        res = d === 'nxdomain'
+          ? { status: STATUS.RESERVED, via: 'cloudflare', note: 'not for sale: the registry is holding it back (or it is registered without DNS)' }
+          : { status: STATUS.TAKEN, via: 'cloudflare' };
       } else if (cfRow.reason === 'extension_disallows_registration') {
         res = { status: STATUS.BLOCKED, via: 'cloudflare', note: 'registry has frozen new registrations' };
       }
@@ -300,7 +306,10 @@ export function createChecker({ dns, rdapBase, split, cf = null, cache = null, f
       domain = domain.toLowerCase();
       if (!fresh && cache) {
         const hit = cache.get(domain);
-        if (hit && Date.now() - hit.at < (TTL[hit.status] || 0)) return { ...hit, cached: true };
+        // With Cloudflare available, an old registry-only answer isn't good enough: it
+        // can't tell premium from standard. A taken name stays taken either way.
+        const trusted = hit && (!cf || String(hit.via || '').startsWith('cloudflare') || hit.status === STATUS.TAKEN);
+        if (trusted && Date.now() - hit.at < (TTL[hit.status] || 0)) return { ...hit, cached: true };
       }
       if (inflight.has(domain)) return inflight.get(domain);
       const p = check(domain, epoch, onPartial)

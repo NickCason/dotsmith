@@ -117,6 +117,7 @@ test('checker: NXDOMAIN then RDAP decides, with a partial answer first', async (
 test('checker: Cloudflare answers map to statuses', async () => {
   const { checker } = fakeEnv({
     registered: ['gone.dev'],
+    delegated: ['gone.dev'],
     cfRows: {
       'free.dev': { name: 'free.dev', registrable: true, tier: 'standard', pricing: { currency: 'USD', registration_cost: '10.11', renewal_cost: '12.20' } },
       'fancy.dev': { name: 'fancy.dev', registrable: false, reason: 'domain_premium', tier: 'premium' },

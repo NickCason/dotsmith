@@ -30,6 +30,7 @@ const FILTERS = {
 const OUTPUT = {
   limit: { type: 'integer', description: 'Results to return. Default 30.' },
   show_taken: { type: 'boolean', description: 'Include registered names too. Default false.' },
+  include_premium: { type: 'boolean', description: 'Include registry-premium names (price not returned by the API; often hundreds to thousands a year). Default false.' },
   check: { type: 'boolean', description: 'Check availability (default true). false = just list candidates.' },
   max_checks: { type: 'integer', description: 'Most candidates to check. Default 300.' },
   time_budget_seconds: { type: 'number', description: 'Stop checking after this long. Default 45.' },
@@ -113,6 +114,7 @@ function searchOpts(a, mode) {
     limit: 100000,
     want: a.limit ?? 30,
     showTaken: !!a.show_taken,
+    premium: !!a.include_premium,
     check: a.check !== false,
     maxChecks: a.max_checks ?? 300,
     budgetMs: (a.time_budget_seconds ?? 45) * 1000,
@@ -147,7 +149,7 @@ export async function startMcp() {
         }
         case 'check_domains': {
           const names = Array.isArray(a.names) ? a.names : String(a.names || '').split(/[\s,]+/);
-          out = await runSearch(env, { mode: 'list', text: names.join(' '), maxPrice: null, showTaken: true, want: 1000, maxChecks: 1000, limit: 100000, budgetMs: (a.time_budget_seconds ?? 45) * 1000 });
+          out = await runSearch(env, { mode: 'list', text: names.join(' '), maxPrice: null, showTaken: true, premium: true, want: 1000, maxChecks: 1000, limit: 100000, budgetMs: (a.time_budget_seconds ?? 45) * 1000 });
           break;
         }
         case 'list_extensions': {

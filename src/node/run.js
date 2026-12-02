@@ -23,6 +23,8 @@ export async function runSearch(env, opts = {}, { onProgress } = {}) {
   const maxChecks = Math.max(0, Number(opts.maxChecks ?? 400));
   const budgetMs = Math.max(1000, Number(opts.budgetMs) || 60000);
   const showTaken = !!opts.showTaken;
+  // Premium names cost the registry's price (often thousands); skip them unless asked.
+  const wanted = (st) => isGood(st) && (opts.premium || st !== STATUS.PREMIUM);
 
   if (opts.check === false) {
     return summary(env, gen, { checked: 0, good: 0, timedOut: false, results: gen.items.slice(0, want).map((it) => shape(it, null)) });
@@ -42,7 +44,7 @@ export async function runSearch(env, opts = {}, { onProgress } = {}) {
     let good = 0;
     for (let i = 0; i < pool.length; i++) {
       if (!final[i]) return false;
-      if (isGood(final[i].status) && ++good >= want) return true;
+      if (wanted(final[i].status) && ++good >= want) return true;
     }
     return true;
   };
@@ -54,7 +56,7 @@ export async function runSearch(env, opts = {}, { onProgress } = {}) {
       .catch(() => {})
       .finally(() => {
         settled++;
-        onProgress?.({ checked: settled, good: final.filter((r) => r && isGood(r.status)).length, total: pool.length });
+        onProgress?.({ checked: settled, good: final.filter((r) => r && wanted(r.status)).length, total: pool.length });
         if (settled === pool.length || enough()) finish();
       });
   });
@@ -70,24 +72,27 @@ export async function runSearch(env, opts = {}, { onProgress } = {}) {
   const rows = [];
   let checked = 0;
   let good = 0;
+  let premium = 0;
   pool.forEach((it, i) => {
     let r = final[i];
     if (!r && partial[i]) r = { ...partial[i], note: 'DNS only: the registry lookup was still queued behind its rate limit' };
     if (!r) return;
     checked++;
-    if (isGood(r.status)) good++;
-    if (showTaken || isGood(r.status)) rows.push(shape(it, r));
+    if (r.status === STATUS.PREMIUM) premium++;
+    if (wanted(r.status)) good++;
+    if (showTaken || wanted(r.status)) rows.push(shape(it, r));
   });
-  return summary(env, gen, { checked, good, timedOut, results: rows.slice(0, want) });
+  return summary(env, gen, { checked, good, premium, timedOut, results: rows.slice(0, want) });
 }
 
-function summary(env, gen, { checked, good, timedOut, results }) {
+function summary(env, gen, { checked, good, premium = 0, timedOut, results }) {
   return {
     mode: gen.options.mode,
     candidates: gen.total,
     extensions: gen.tlds.length,
     checked,
     found: good,
+    premium_skipped: premium,
     timedOut,
     unchecked: Math.max(0, gen.total - checked),
     warnings: gen.warnings,
@@ -105,7 +110,8 @@ function shape(it, r) {
     tld: it.tld,
     status: r ? r.status : null,
     via: r?.via,
-    price: price.reg == null ? null : { first_year: price.reg, renewal: price.renew, ...(it.promo && !r?.price ? { promo: true } : {}) },
+    // A premium name's price is the registry's, not the extension's standard price.
+    price: r?.status === STATUS.PREMIUM && !r.price ? 'premium: only shown at Cloudflare checkout' : price.reg == null ? null : { first_year: price.reg, renewal: price.renew, ...(it.promo && !r?.price ? { promo: true } : {}) },
     commonness: it.z == null ? null : `${commonness(it.z)} (${(it.z / 10).toFixed(1)})`,
     ...(it.extra ? { kind: 'name/slang' } : {}),
     ...(it.cf === false ? { cloudflare: 'not sold on Cloudflare' } : {}),

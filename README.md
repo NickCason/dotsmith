@@ -48,6 +48,7 @@ dotsmith browse ing -s pattern --pattern CC  # every consonant pair + .ing
 dotsmith check ga.me spr.ing taco           # bare words expand to every split
 dotsmith tlds -p 15                          # Cloudflare extensions under $15
 dotsmith hacks -w 4-6 --json                 # machine-readable
+dotsmith hacks -w 5 --premium                # include registry-premium names (live mode)
 ```
 
 Results are cached in `~/.cache/dotsmith/status.json` (taken: 3 days, open: 6 hours). Add `--fresh` to skip the cache.
@@ -68,7 +69,9 @@ Give the CLI, MCP server or `serve` a Cloudflare API token with **Account → Re
 - `~/.config/dotsmith/cf-token`
 - `~/.cloudflare-registrar-token`
 
-The account comes from `$DOTSMITH_CF_ACCOUNT` / `$CLOUDFLARE_ACCOUNT_ID`, or the token's first account. dotsmith then uses `POST /registrar/domain-check`, 20 names per call. That check is authoritative: premium names, reserved names and live standard prices. Cloudflare's API doesn't return the price of premium names; their checkout does. Extensions the API beta doesn't cover yet fall back to DNS + RDAP.
+The account comes from `$DOTSMITH_CF_ACCOUNT` / `$CLOUDFLARE_ACCOUNT_ID` or `~/.config/dotsmith/cf-account`. A Registrar-only token can't list accounts, so set one of those. dotsmith then uses `POST /registrar/domain-check`: 20 names per call, 30 calls a minute (about 600 names a minute; dotsmith paces itself). That check is authoritative: premium names, reserved names and live standard prices. Cloudflare's API never returns a premium name's price; only the signed-in checkout does. Results skip premium names unless you ask (`--premium`, or `include_premium` in MCP), since premiums usually cost far more than the extension's standard price.
+
+What it found on 2026-12-02: no 4- or 5-letter word hack on any Cloudflare extension was available at the standard price. Every unregistered one was registry-premium. Standard-price hacks start at 6-7 letters (`endu.red`, `wail.ing`, `minib.us`).
 
 `node scripts/update-tlds.mjs --cf` also refreshes the extension list and standard prices straight from Cloudflare.
 
