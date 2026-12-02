@@ -95,6 +95,8 @@ export function dohLookup(fetchImpl = globalThis.fetch, endpoints = ['https://cl
  */
 export const HOST_PRESETS = {
   'pubapi.registry.google': { capacity: 6, rate: 0.4, concurrency: 2 },
+  // One GoDaddy backend answers for ~200 rdap.nic.<tld> hostnames (.us, .biz, .club, .tv...).
+  'rdap.dnrs.godaddy': { capacity: 4, rate: 0.2, concurrency: 1 },
   'rdap.nic.us': { capacity: 3, rate: 0.2, concurrency: 1 },
   'rdap.registry.co': { capacity: 4, rate: 0.3, concurrency: 1 },
 };
@@ -182,7 +184,7 @@ export class HostGate {
  * @param {{get: Function, set: Function}} [opts.cache]
  * @param {typeof fetch} [opts.fetch]
  */
-export function createChecker({ dns, rdapBase, split, cf = null, cache = null, fetch: fetchImpl = globalThis.fetch, dnsConcurrency = 12, headers = {}, presets = HOST_PRESETS, backoffMs = 1500 }) {
+export function createChecker({ dns, rdapBase, split, cf = null, cache = null, fetch: fetchImpl = globalThis.fetch, dnsConcurrency = 12, headers = {}, presets = HOST_PRESETS, backoffMs = 1500, gateKey = (host) => host }) {
   const dnsPool = new Pool(dnsConcurrency);
   const gates = new Map();
   const inflight = new Map();
@@ -190,9 +192,11 @@ export function createChecker({ dns, rdapBase, split, cf = null, cache = null, f
   const alive = (ep) => {
     if (ep.cancelled) throw new Error('cancelled');
   };
+  // Hosts that share a backend share a gate (and so a rate limit).
   const gate = (host) => {
-    if (!gates.has(host)) gates.set(host, new HostGate(presets[host]));
-    return gates.get(host);
+    const key = gateKey(host);
+    if (!gates.has(key)) gates.set(key, new HostGate(presets[key] || presets[host]));
+    return gates.get(key);
   };
 
   async function rdap(base, domain, ep) {

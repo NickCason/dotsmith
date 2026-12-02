@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import path from 'node:path';
 import { parseWords } from '../core/words.js';
-import { parseTlds, parseRdap, splitDomain, tldInfo } from '../core/tlds.js';
+import { parseTlds, parseRdap, splitDomain, tldInfo, rdapGroup } from '../core/tlds.js';
 import { createChecker, memoryCache, batcher, dohLookup } from '../core/check.js';
 import { loadCfConfig, cfCheck } from './cf.js';
 
@@ -83,6 +83,7 @@ export async function nodeChecker({ cf = 'auto', useCache = true } = {}) {
   const checker = createChecker({
     dns: nodeDns(),
     rdapBase: (tld) => tldInfo(data, tld)?.rdap || null,
+    gateKey: (host) => rdapGroup(data, host),
     split: (d) => splitDomain(data, d),
     cf: cfClient,
     cache,

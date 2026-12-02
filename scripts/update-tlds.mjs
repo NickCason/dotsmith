@@ -120,12 +120,38 @@ async function main() {
     publication: boot.publication,
     iana: iana.join(' '),
     servers: Object.fromEntries(Object.entries(servers).map(([u, l]) => [u, l.join(' ')])),
+    backends: await backends(Object.keys(servers).map((u) => new URL(u).host)),
   };
   await writeFile(path.join(DATA, 'rdap.json'), JSON.stringify(rdapOut) + '\n');
 
   const noRdap = Object.entries(sorted).filter(([t, v]) => !v.rdap && !t.includes('.')).map(([t]) => t);
   console.log(`tlds.json: ${out.count} Cloudflare TLDs (${noRdap.length} single-label without RDAP: ${noRdap.join(', ') || 'none'})`);
   console.log(`rdap.json: ${iana.length} IANA TLDs, ${Object.keys(servers).length} RDAP servers`);
+}
+
+// Many RDAP hostnames are one machine with one rate limit: every rdap.nic.<tld> host
+// (.us, .biz, .club, .tv, ...) CNAMEs to GoDaddy's rdap.dnrs.godaddy. Group hosts by the
+// end of their CNAME chain so the checker can throttle per backend, not per hostname.
+async function backends(hosts) {
+  const out = {};
+  const unique = [...new Set(hosts)];
+  for (let i = 0; i < unique.length; i += 16) {
+    await Promise.all(
+      unique.slice(i, i + 16).map(async (host) => {
+        try {
+          const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${host}&type=A`, { headers: { accept: 'application/dns-json' } });
+          const j = await res.json();
+          const cname = (j.Answer || []).filter((a) => a.type === 5).map((a) => a.data.replace(/\.$/, ''));
+          // The first CNAME target names the service (rdap.dnrs.godaddy); later hops are infrastructure.
+          if (cname.length) out[host] = cname[0];
+        } catch {}
+      }),
+    );
+  }
+  // Only keep groupings that actually merge several hostnames.
+  const counts = {};
+  for (const b of Object.values(out)) counts[b] = (counts[b] || 0) + 1;
+  return Object.fromEntries(Object.entries(out).filter(([, b]) => counts[b] > 1).sort(([a], [b]) => a.localeCompare(b)));
 }
 
 // With a Registrar token: take the authoritative extension list from Cloudflare and

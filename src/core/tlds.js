@@ -15,12 +15,15 @@ export function parseTlds(json) {
   return map;
 }
 
-/** @returns {{iana: Set<string>, base: Map<string, string>, publication: string}} */
+/** @returns {{iana: Set<string>, base: Map<string, string>, backend: Map<string, string>, publication: string}} */
 export function parseRdap(json) {
   const base = new Map();
   for (const [url, list] of Object.entries(json.servers)) for (const t of list.split(' ')) base.set(t, url);
-  return { iana: new Set(json.iana.split(' ')), base, publication: json.publication };
+  return { iana: new Set(json.iana.split(' ')), base, backend: new Map(Object.entries(json.backends || {})), publication: json.publication };
 }
+
+/** The rate-limit group an RDAP host belongs to (hosts sharing one backend share a quota). */
+export const rdapGroup = (data, host) => data.rdap.backend.get(host) || host;
 
 /**
  * Look up an extension. Cloudflare-sold ones come from the price table; any other

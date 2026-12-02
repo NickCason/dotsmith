@@ -120,8 +120,8 @@ function shape(it, r) {
 export const LEGEND = {
   [STATUS.AVAILABLE]: 'Cloudflare says registrable now at the shown price',
   [STATUS.PREMIUM]: 'registrable, but at a registry premium price (shown at Cloudflare checkout)',
-  [STATUS.OPEN]: 'registry has no registration; usually buyable, but short/common names may be premium or reserved',
-  [STATUS.LIKELY]: 'no DNS delegation and the registry could not be asked; probably open',
+  [STATUS.OPEN]: 'unregistered at the registry. NOT a price check: short or common names are often registry-premium (hundreds to thousands a year), which only Cloudflare live mode or the signed-in Cloudflare cart reveals',
+  [STATUS.LIKELY]: 'no DNS delegation and the registry has not confirmed (rate limits); probably unregistered',
   [STATUS.RESERVED]: 'unregistered but the registry will not sell it',
   [STATUS.TAKEN]: 'registered',
   [STATUS.BLOCKED]: 'registry has frozen registrations',

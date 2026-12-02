@@ -16,7 +16,9 @@
   --rule: #d6dbe9;
   --tint: #e6eaf5;
   --open: #0d9a58;
+  --open-ink: #0a7444;
   --premium: #cf8f00;
+  --premium-ink: #95660a;
   --reserved: #7b58d6;
   --taken: #b9bfce;
   --unknown: #dc3f48;
@@ -38,7 +40,9 @@
     --rule: #2a3251;
     --tint: #1e2643;
     --open: #36cf80;
+    --open-ink: #4fd891;
     --premium: #f0b431;
+    --premium-ink: #f0b431;
     --reserved: #a78bfa;
     --taken: #474f6b;
     --unknown: #ff6b70;
@@ -148,9 +152,7 @@ textarea {
 
 .modes button[aria-pressed='true'] {
   color: var(--ink);
-  text-decoration: underline dotted;
-  text-decoration-thickness: 0.14em;
-  text-underline-offset: 0.3em;
+  border-bottom: 0.14em dotted currentColor;
 }
 
 .modes button:hover {
@@ -187,25 +189,25 @@ main {
   max-width: 36em;
 }
 
+/* Editable parts of the sentence. A border, not text-decoration: Safari drops dotted
+   underlines set through the text-decoration shorthand. */
 .tok {
   font: inherit;
   font-weight: 720;
   color: var(--ink);
-  background: none;
+  background: var(--tint);
   border: 0;
-  padding: 0 0.06em;
-  margin: 0;
+  border-bottom: 0.08em dotted currentColor;
+  padding: 0 0.14em;
+  margin: 0 0.02em;
   cursor: pointer;
-  border-radius: 0.18em;
-  text-decoration: underline dotted;
-  text-decoration-thickness: 0.09em;
-  text-underline-offset: 0.17em;
+  border-radius: 0.2em 0.2em 0 0;
   -webkit-tap-highlight-color: transparent;
 }
 
 .tok:hover,
 .tok[aria-expanded='true'] {
-  background: var(--tint);
+  background: color-mix(in srgb, var(--tint) 55%, var(--rule));
 }
 
 .reset {
@@ -299,9 +301,24 @@ main {
   padding-top: 0.75rem;
 }
 
+.count-wrap {
+  flex: 1 1 22rem;
+}
+
 .count {
   margin: 0;
   color: var(--ink-2);
+}
+
+.caveat {
+  margin: 0.2rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-3);
+  max-width: 40em;
+}
+
+.caveat:empty {
+  display: none;
 }
 
 .count strong {
@@ -401,7 +418,7 @@ main {
 .row {
   position: relative;
   display: grid;
-  grid-template-columns: calc(var(--labw) + var(--dotw) + var(--extw)) 7.5rem minmax(0, 1fr) auto;
+  grid-template-columns: calc(var(--labw) + var(--dotw) + var(--extw)) 10.5rem 7rem minmax(0, 1fr) auto;
   align-items: baseline;
   column-gap: 1.25rem;
   padding: 0.12rem 0.5rem;
@@ -517,6 +534,37 @@ main {
 
 .info {
   display: contents;
+}
+
+/* The written status: the dot's color, said in words. */
+.state {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.st-open,
+.st-available,
+.st-likely {
+  color: var(--open-ink);
+}
+.st-likely {
+  font-weight: 500;
+}
+.st-premium {
+  color: var(--premium-ink);
+}
+.st-reserved {
+  color: var(--reserved);
+}
+.st-taken,
+.st-blocked,
+.st-wait,
+.st-checking {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.st-unknown {
+  color: var(--unknown);
 }
 
 .price,

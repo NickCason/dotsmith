@@ -678,7 +678,7 @@ function renderEmpty() {
   if (g.error) msg = `That didn't work: ${g.error}.`;
   else if (state.mode === 'list' && !g.items.length) msg = 'Type some names above and press Check names.';
   else if (!g.items.length) msg = state.mode === 'hacks' && !hackTlds(opts()).length ? 'Pick at least one extension.' : 'Nothing matches these settings. Try a wider word length, more extensions or less common words.';
-  else if (state.view === 'open') msg = state.run.done ? 'None of these are open. Show All to see what was checked, or widen the search.' : 'Checking. Open names appear here as their answers come in.';
+  else if (state.view === 'open') msg = state.run.done ? 'Every one of these is taken. Show All to see them, or widen the search.' : 'Checking. Unregistered names appear here as their answers come in.';
   if (msg) list.after(h('p', { class: 'empty', id: 'empty' }, msg));
 }
 
@@ -697,7 +697,7 @@ function rowEl(it, i) {
   const saved = state.saved.has(it.domain);
   li.append(
     hit,
-    h('span', { class: 'info' }, priceEl(it, r), metaEl(it, r, st)),
+    h('span', { class: 'info' }, h('span', { class: `state st-${st}` }, stateWord(it, st)), priceEl(it, r), metaEl(it, r, st)),
     h(
       'span',
       { class: 'acts' },
@@ -717,8 +717,7 @@ function priceEl(it, r) {
 
 function flags(it, r, st) {
   const out = [];
-  if (r?.status === 'premium') out.push(['premium price', true]);
-  if ((st === 'open' || st === 'likely') && it.label.length <= 2) out.push([it.label.length === 1 ? 'usually reserved' : 'often premium', true]);
+  if ((st === 'open' || st === 'likely') && it.label.length <= 2) out.push([it.label.length === 1 ? 'usually reserved' : 'likely premium', true]);
   if (it.cf === false) out.push(["not sold on Cloudflare", true]);
   if (it.note) out.push([it.note.replace(/\s*\(.*\)$/, ''), false]);
   if (it.extra) out.push(['name or slang', false]);
@@ -733,17 +732,23 @@ function metaEl(it, r, st) {
 
 const STATUS_WORDS = {
   wait: 'not checked yet',
-  checking: 'checking',
-  likely: 'likely open',
-  open: 'open',
+  checking: 'checking…',
+  likely: 'probably unregistered',
+  open: 'unregistered',
   available: 'available',
   premium: 'premium',
   reserved: 'reserved',
   taken: 'taken',
-  blocked: 'not taking registrations',
-  unknown: 'could not tell',
+  blocked: 'closed to new names',
+  unknown: 'couldn’t check',
 };
 const statusWords = (st) => STATUS_WORDS[st] || st;
+
+/** The word shown on the row: a DNS-only answer still waiting on its registry says so. */
+function stateWord(it, st) {
+  if (st === 'likely' && state.res.get(it.domain)?.pending) return 'asking registry…';
+  return statusWords(st);
+}
 
 function updateRow(it) {
   const old = state.rows.get(it.domain);
@@ -918,20 +923,26 @@ function renderTally() {
   let good = 0;
   let answered = 0;
   let confirming = 0;
+  let taken = 0;
   for (const it of items) {
     const r = state.res.get(it.domain);
     if (!r) continue;
     answered++;
     if (isGood(r.status)) good++;
     if (r.pending) confirming++;
+    if (r.status === 'taken') taken++;
   }
   const count = $('#count');
   const live = state.checkMode === 'cloudflare' ? ' Prices and premium flags come live from Cloudflare.' : '';
   const waiting = confirming ? ` Registries are still confirming ${confirming.toLocaleString()}.` : '';
   const strong = h('strong', {}, plural(good, 'name'));
   if (!total) count.textContent = '';
-  else if (answered >= total) count.replaceChildren(strong, ` of ${total.toLocaleString()} look open.${waiting}${live}`);
-  else count.replaceChildren(strong, ` look open so far, ${answered.toLocaleString()} of ${total.toLocaleString()} checked${run.paused ? ', paused' : ''}.${waiting}${live}`);
+  else if (answered >= total) count.replaceChildren(strong, ` of ${total.toLocaleString()} look unregistered; ${taken.toLocaleString()} are taken.${waiting}${live}`);
+  else count.replaceChildren(strong, ` look unregistered so far. Checked ${answered.toLocaleString()} of ${total.toLocaleString()}: ${taken.toLocaleString()} taken${run.paused ? ', paused' : ''}.${waiting}${live}`);
+  $('#caveat').textContent =
+    state.checkMode === 'cloudflare'
+      ? 'Checked live with Cloudflare: “available” names cost the price shown, and premium names are marked.'
+      : 'Unregistered isn’t the same as cheap. Registries charge premium prices for many short or common names, and only your signed-in Cloudflare cart shows them.';
   const btn = $('#run-toggle');
   btn.hidden = !total || run.done;
   btn.textContent = run.paused ? 'Resume' : 'Pause';

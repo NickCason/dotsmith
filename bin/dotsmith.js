@@ -145,14 +145,15 @@ function printTable(out) {
     const [label, ...rest] = r.domain.split('.');
     const dom = `${label}${c(1, '.')}${c(36, rest.join('.'))}`;
     const pad = ' '.repeat(Math.max(1, w - r.domain.length + 2));
-    const st = r.status ? c(COLOR[r.status] || 0, r.status.padEnd(9)) : c(90, 'unchecked');
+    const word = { open: 'unregistered', likely: 'probably' }[r.status] || r.status;
+    const st = r.status ? c(COLOR[r.status] || 0, word.padEnd(12)) : c(90, 'unchecked'.padEnd(12));
     const price = r.price ? `$${fmt(r.price.first_year)}${r.price.renewal !== r.price.first_year ? `/$${fmt(r.price.renewal)}` : ''}${r.price.promo ? '*' : ''}` : c(90, 'no CF price');
     const extra = [r.commonness ? c(90, r.commonness) : '', r.kind ? c(90, r.kind) : '', r.cloudflare ? c(33, r.cloudflare) : '', r.eligibility ? c(33, r.eligibility) : '', r.hint ? c(35, r.hint) : '', r.note ? c(90, r.note) : '']
       .filter(Boolean)
       .join('  ');
     console.log(`${dom}${pad}${st} ${price.padEnd(tty ? 14 : 14)} ${extra}`);
   }
-  const bits = [`${out.candidates.toLocaleString()} candidates on ${out.extensions} extension${out.extensions === 1 ? '' : 's'}`, `${out.checked} checked`, `${out.found} open`];
+  const bits = [`${out.candidates.toLocaleString()} candidates on ${out.extensions} extension${out.extensions === 1 ? '' : 's'}`, `${out.checked} checked`, `${out.found} unregistered`];
   if (out.timedOut) bits.push('stopped at time budget');
   if (out.cloudflareLive) bits.push('Cloudflare live');
   console.error(c(90, `\n${bits.join(' · ')}${rows.some((r) => r.price?.promo) ? ' · * first-year promo' : ''}`));

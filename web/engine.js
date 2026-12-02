@@ -2,7 +2,7 @@
 // or the local `dotsmith serve` API when the page is served by it), persist results.
 
 import { parseWords } from './core/words.js';
-import { parseTlds, parseRdap, splitDomain, tldInfo } from './core/tlds.js';
+import { parseTlds, parseRdap, splitDomain, tldInfo, rdapGroup } from './core/tlds.js';
 import { createChecker, dohLookup, memoryCache } from './core/check.js';
 
 async function get(url, as = 'text') {
@@ -55,6 +55,7 @@ export async function makeChecker(data) {
   const checker = createChecker({
     dns: dohLookup(fetch),
     rdapBase: (tld) => tldInfo(data, tld)?.rdap || null,
+    gateKey: (host) => rdapGroup(data, host),
     split: (d) => splitDomain(data, d),
     cache: persistentCache(),
   });

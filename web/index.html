@@ -31,11 +31,14 @@
     </section>
 
     <section class="tally" id="tally" aria-label="Progress" hidden>
-      <p class="count" id="count" aria-live="polite"></p>
+      <div class="count-wrap">
+        <p class="count" id="count" aria-live="polite"></p>
+        <p class="caveat" id="caveat"></p>
+      </div>
       <div class="tally-controls">
         <button type="button" class="run" id="run-toggle">Pause</button>
         <div class="seg" role="group" aria-label="Show">
-          <button type="button" data-view="open" aria-pressed="true">Open</button>
+          <button type="button" data-view="open" aria-pressed="true">Unregistered</button>
           <button type="button" data-view="all" aria-pressed="false">All</button>
         </div>
         <label class="sort"><span class="sort-label">Sort</span>
@@ -58,8 +61,8 @@
     <section class="legend" aria-label="What the dots mean">
       <h2>Reading the dots</h2>
       <ul>
-        <li><span class="dot s-open"></span>Open: the registry has no registration. Short names can still be premium-priced. Cloudflare's search page can show the standard price for those; your signed-in cart shows the real one.</li>
-        <li><span class="dot s-likely"></span>Likely open: no DNS for it yet; waiting on the registry to confirm.</li>
+        <li><span class="dot s-open"></span>Unregistered: the registry has no record of anyone owning it. That says nothing about price: short and common names are often premium. Cloudflare's search page can show the standard price for those; your signed-in cart shows the real one.</li>
+        <li><span class="dot s-likely"></span>Probably unregistered: no DNS for it, and its registry hasn't answered yet (registries limit how fast they can be asked).</li>
         <li><span class="dot s-premium"></span>Premium: buyable, at a price the registry sets.</li>
         <li><span class="dot s-reserved"></span>Reserved: unregistered, but the registry won't sell it.</li>
         <li><span class="dot s-taken"></span>Taken.</li>
