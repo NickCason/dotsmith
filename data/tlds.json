@@ -1,0 +1,2629 @@
+{
+ "generated": "2026-12-02T20:32:26.048Z",
+ "sources": {
+  "prices": "https://cfdomainpricing.com/prices.json",
+  "rdap": "IANA RDAP bootstrap 2026-12-02T20:00:03Z"
+ },
+ "count": 430,
+ "tlds": {
+  "ab.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "ac": {
+   "reg": 45,
+   "renew": 45,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "academy": {
+   "reg": 36.2,
+   "renew": 36.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "accountant": {
+   "reg": 20.18,
+   "renew": 20.18,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.nic.accountant/"
+  },
+  "accountants": {
+   "reg": 90.2,
+   "renew": 90.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "actor": {
+   "reg": 34.2,
+   "renew": 34.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "adult": {
+   "reg": 95.2,
+   "renew": 95.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.nic.adult/",
+   "adult": true
+  },
+  "agency": {
+   "reg": 24.2,
+   "renew": 24.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "ai": {
+   "reg": 80,
+   "renew": 80,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "airforce": {
+   "reg": 80.2,
+   "renew": 80.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "apartments": {
+   "reg": 44.2,
+   "renew": 44.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "app": {
+   "reg": 8.2,
+   "renew": 14.2,
+   "seen": "2026-10-13",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "army": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "associates": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "attorney": {
+   "reg": 48.2,
+   "renew": 48.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "auction": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "audio": {
+   "reg": 100.2,
+   "renew": 100.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.centralnic.com/audio/"
+  },
+  "baby": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.centralnic.com/baby/"
+  },
+  "band": {
+   "reg": 24.2,
+   "renew": 24.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "bar": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.registry.bar/rdap/"
+  },
+  "bargains": {
+   "reg": 23.2,
+   "renew": 23.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "bc.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "beer": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.nic.beer/"
+  },
+  "bet": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "bid": {
+   "reg": 4.18,
+   "renew": 5.18,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.nic.bid/"
+  },
+  "bike": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "bingo": {
+   "reg": 41.2,
+   "renew": 41.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "bio": {
+   "reg": 56.2,
+   "renew": 56.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "biz": {
+   "reg": 18.2,
+   "renew": 18.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.nic.biz/"
+  },
+  "black": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "blog": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.blog.fury.ca/rdap/"
+  },
+  "blue": {
+   "reg": 19.2,
+   "renew": 19.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "boo": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-09-27",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "boston": {
+   "reg": 18.2,
+   "renew": 18.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.nic.boston/"
+  },
+  "boutique": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "broker": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "build": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.centralnic.com/build/"
+  },
+  "builders": {
+   "reg": 27.2,
+   "renew": 27.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "business": {
+   "reg": 15.2,
+   "renew": 15.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "cab": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "cafe": {
+   "reg": 40.2,
+   "renew": 40.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "cam": {
+   "reg": 14.2,
+   "renew": 14.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.centralnic.com/cam/"
+  },
+  "camera": {
+   "reg": 45.2,
+   "renew": 45.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "camp": {
+   "reg": 48.2,
+   "renew": 48.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "capital": {
+   "reg": 55.2,
+   "renew": 55.2,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "cards": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "care": {
+   "reg": 34.2,
+   "renew": 34.2,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "careers": {
+   "reg": 55.2,
+   "renew": 55.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "casa": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.nic.casa/"
+  },
+  "cash": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "casino": {
+   "reg": 125.2,
+   "renew": 125.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "catering": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "cc": {
+   "reg": 8,
+   "renew": 8,
+   "seen": "2026-10-13",
+   "rdap": "https://tld-rdap.verisign.com/cc/v1/"
+  },
+  "center": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "ceo": {
+   "reg": 85.2,
+   "renew": 70.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.centralnic.com/ceo/"
+  },
+  "charity": {
+   "reg": 21.7,
+   "renew": 21.7,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.publicinterestregistry.org/rdap/"
+  },
+  "chat": {
+   "reg": 35.2,
+   "renew": 35.2,
+   "seen": "2026-09-28",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "cheap": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "christmas": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.centralnic.com/christmas/"
+  },
+  "church": {
+   "reg": 45.2,
+   "renew": 45.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "city": {
+   "reg": 22.2,
+   "renew": 22.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "claims": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "cleaning": {
+   "reg": 58.2,
+   "renew": 58.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "click": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.registry.click/rdap/"
+  },
+  "clinic": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "clothing": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "cloud": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.registry.cloud/rdap/"
+  },
+  "club": {
+   "reg": 15.2,
+   "renew": 15.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.nic.club/"
+  },
+  "co": {
+   "reg": 30,
+   "renew": 30,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.registry.co/co/"
+  },
+  "co.nz": {
+   "reg": 15.6,
+   "renew": 15.6,
+   "seen": "2026-09-29",
+   "rdap": null
+  },
+  "co.uk": {
+   "reg": 5.3,
+   "renew": 5.3,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.nominet.uk/uk/"
+  },
+  "coach": {
+   "reg": 60.2,
+   "renew": 60.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "codes": {
+   "reg": 55.2,
+   "renew": 55.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "coffee": {
+   "reg": 33.2,
+   "renew": 33.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "college": {
+   "reg": 45.2,
+   "renew": 45.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.centralnic.com/college/"
+  },
+  "com": {
+   "reg": 10.46,
+   "renew": 10.46,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.verisign.com/com/v1/"
+  },
+  "com.ai": {
+   "reg": 80,
+   "renew": 80,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "com.co": {
+   "reg": 15,
+   "renew": 15,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.registry.co/co/"
+  },
+  "com.mx": {
+   "reg": 16.75,
+   "renew": 16.75,
+   "seen": "2026-09-29",
+   "rdap": null
+  },
+  "community": {
+   "reg": 35.2,
+   "renew": 35.2,
+   "seen": "2026-09-29",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "company": {
+   "reg": 16.2,
+   "renew": 16.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "compare": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.nic.compare/"
+  },
+  "computer": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "condos": {
+   "reg": 45.2,
+   "renew": 45.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "construction": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "consulting": {
+   "reg": 42.2,
+   "renew": 42.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "contact": {
+   "reg": 11.2,
+   "renew": 11.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "contractors": {
+   "reg": 27.2,
+   "renew": 27.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "cooking": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.cooking/"
+  },
+  "cool": {
+   "reg": 35.2,
+   "renew": 35.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "coupons": {
+   "reg": 42.2,
+   "renew": 42.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "credit": {
+   "reg": 80.2,
+   "renew": 80.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "creditcard": {
+   "reg": 125.2,
+   "renew": 125.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "cricket": {
+   "reg": 20.18,
+   "renew": 20.18,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.nic.cricket/"
+  },
+  "cruises": {
+   "reg": 43.2,
+   "renew": 43.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "dad": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-09-30",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "dance": {
+   "reg": 21.2,
+   "renew": 21.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "date": {
+   "reg": 4.18,
+   "renew": 5.18,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.nic.date/"
+  },
+  "dating": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "day": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-09-30",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "dealer": {
+   "reg": 2000.2,
+   "renew": 2000.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.centralnic.com/dealer/"
+  },
+  "deals": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "degree": {
+   "reg": 40.2,
+   "renew": 40.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "delivery": {
+   "reg": 48.2,
+   "renew": 48.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "democrat": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "dental": {
+   "reg": 60.2,
+   "renew": 60.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "dentist": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "design": {
+   "reg": 45.2,
+   "renew": 45.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.nic.design/"
+  },
+  "dev": {
+   "reg": 8.2,
+   "renew": 12.2,
+   "seen": "2026-10-09",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "diamonds": {
+   "reg": 42.2,
+   "renew": 42.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "diet": {
+   "reg": 100.2,
+   "renew": 100.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.centralnic.com/diet/"
+  },
+  "digital": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "direct": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "directory": {
+   "reg": 21.2,
+   "renew": 21.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "discount": {
+   "reg": 23.2,
+   "renew": 23.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "diy": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.registry.click/rdap/"
+  },
+  "doctor": {
+   "reg": 90.2,
+   "renew": 90.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "dog": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "domains": {
+   "reg": 33.2,
+   "renew": 33.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "download": {
+   "reg": 4.18,
+   "renew": 5.18,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.nic.download/"
+  },
+  "education": {
+   "reg": 27.2,
+   "renew": 27.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "email": {
+   "reg": 24.2,
+   "renew": 24.2,
+   "seen": "2026-10-01",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "energy": {
+   "reg": 90.2,
+   "renew": 90.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "engineer": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "engineering": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "enterprises": {
+   "reg": 27.2,
+   "renew": 27.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "equipment": {
+   "reg": 22.2,
+   "renew": 22.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "esq": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-10",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "estate": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "events": {
+   "reg": 35.2,
+   "renew": 35.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "exchange": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "expert": {
+   "reg": 48.2,
+   "renew": 48.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "exposed": {
+   "reg": 17.2,
+   "renew": 17.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "express": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "fail": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "faith": {
+   "reg": 10.18,
+   "renew": 10.18,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.nic.faith/"
+  },
+  "family": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "fan": {
+   "reg": 42.2,
+   "renew": 42.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "fans": {
+   "reg": 8.2,
+   "renew": 8.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.centralnic.com/fans/"
+  },
+  "farm": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "fashion": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.fashion/"
+  },
+  "feedback": {
+   "reg": 300.2,
+   "renew": 300.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.registry.click/rdap/"
+  },
+  "finance": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "financial": {
+   "reg": 45.2,
+   "renew": 45.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "fish": {
+   "reg": 34.2,
+   "renew": 34.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "fishing": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.fishing/"
+  },
+  "fit": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.nic.fit/"
+  },
+  "fitness": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "flights": {
+   "reg": 45.2,
+   "renew": 45.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "florist": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "flowers": {
+   "reg": 100,
+   "renew": 100,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.centralnic.com/flowers/"
+  },
+  "fm": {
+   "reg": 85,
+   "renew": 85,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.centralnic.com/fm/"
+  },
+  "foo": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-10-04",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "food": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.registry.click/rdap/"
+  },
+  "football": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "forex": {
+   "reg": 80.2,
+   "renew": 80.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "forsale": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "forum": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.registry.click/rdap/"
+  },
+  "foundation": {
+   "reg": 21.7,
+   "renew": 21.7,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.publicinterestregistry.org/rdap/"
+  },
+  "fun": {
+   "reg": 4.99,
+   "renew": 30.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.radix.host/rdap/"
+  },
+  "fund": {
+   "reg": 55.2,
+   "renew": 55.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "furniture": {
+   "reg": 80.2,
+   "renew": 80.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "futbol": {
+   "reg": 13.2,
+   "renew": 13.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "fyi": {
+   "reg": 5.2,
+   "renew": 5.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "gallery": {
+   "reg": 22.2,
+   "renew": 22.2,
+   "seen": "2026-10-04",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "game": {
+   "reg": 300.2,
+   "renew": 300.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.centralnic.com/game/"
+  },
+  "games": {
+   "reg": 26.2,
+   "renew": 26.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "garden": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.garden/"
+  },
+  "geek.nz": {
+   "reg": 15.6,
+   "renew": 15.6,
+   "seen": "2026-10-04",
+   "rdap": null
+  },
+  "gifts": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "gives": {
+   "reg": 21.7,
+   "renew": 21.7,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.publicinterestregistry.org/rdap/"
+  },
+  "giving": {
+   "reg": 21.7,
+   "renew": 21.7,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.publicinterestregistry.org/rdap/"
+  },
+  "glass": {
+   "reg": 56.2,
+   "renew": 56.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "global": {
+   "reg": 75.2,
+   "renew": 75.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "gmbh": {
+   "reg": 35.2,
+   "renew": 35.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "gold": {
+   "reg": 80.2,
+   "renew": 80.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "golf": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "graphics": {
+   "reg": 18.2,
+   "renew": 18.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "gratis": {
+   "reg": 18.2,
+   "renew": 18.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "green": {
+   "reg": 62.2,
+   "renew": 62.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "gripe": {
+   "reg": 5.2,
+   "renew": 5.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "group": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "guide": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "guitars": {
+   "reg": 100.2,
+   "renew": 100.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.centralnic.com/guitars/"
+  },
+  "guru": {
+   "reg": 33.2,
+   "renew": 33.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "haus": {
+   "reg": 26.2,
+   "renew": 26.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "health": {
+   "reg": 60.2,
+   "renew": 60.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.health/"
+  },
+  "healthcare": {
+   "reg": 68.2,
+   "renew": 68.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "help": {
+   "reg": 22.2,
+   "renew": 22.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.centralnic.com/help/"
+  },
+  "hockey": {
+   "reg": 46.2,
+   "renew": 46.2,
+   "seen": "2026-10-05",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "holdings": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "holiday": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "horse": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.horse/"
+  },
+  "hospital": {
+   "reg": 44.2,
+   "renew": 44.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "host": {
+   "reg": 79.2,
+   "renew": 79.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.radix.host/rdap/"
+  },
+  "hosting": {
+   "reg": 300.2,
+   "renew": 300.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.centralnic.com/hosting/"
+  },
+  "house": {
+   "reg": 34.2,
+   "renew": 34.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "how": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-06",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "icu": {
+   "reg": 15.2,
+   "renew": 15.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.centralnic.com/icu/"
+  },
+  "immo": {
+   "reg": 27.2,
+   "renew": 27.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "immobilien": {
+   "reg": 29.2,
+   "renew": 29.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "inc": {
+   "reg": 2000.2,
+   "renew": 2000.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.centralnic.com/inc/"
+  },
+  "industries": {
+   "reg": 35.2,
+   "renew": 35.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "info": {
+   "reg": 21.2,
+   "renew": 21.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "ing": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-10-06",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "ink": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.ink/"
+  },
+  "institute": {
+   "reg": 21.2,
+   "renew": 21.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "insure": {
+   "reg": 56.2,
+   "renew": 56.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "international": {
+   "reg": 24.2,
+   "renew": 24.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "investments": {
+   "reg": 100.2,
+   "renew": 100.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "io": {
+   "reg": 32,
+   "renew": 50,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "irish": {
+   "reg": 17.2,
+   "renew": 17.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "jetzt": {
+   "reg": 18.2,
+   "renew": 18.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "jewelry": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "kaufen": {
+   "reg": 23.2,
+   "renew": 23.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "kim": {
+   "reg": 18.2,
+   "renew": 18.2,
+   "seen": "2026-10-06",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "kitchen": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "land": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "lawyer": {
+   "reg": 48.2,
+   "renew": 48.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "lease": {
+   "reg": 43.2,
+   "renew": 43.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "legal": {
+   "reg": 55.2,
+   "renew": 55.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "lgbt": {
+   "reg": 62.2,
+   "renew": 62.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "life": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "lighting": {
+   "reg": 18.2,
+   "renew": 18.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "limited": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "limo": {
+   "reg": 42.2,
+   "renew": 42.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "link": {
+   "reg": 7.2,
+   "renew": 7.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.uniregistry.net/rdap/"
+  },
+  "live": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "living": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.registry.click/rdap/"
+  },
+  "llc": {
+   "reg": 33.2,
+   "renew": 33.2,
+   "seen": "2026-10-02",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "loan": {
+   "reg": 4.18,
+   "renew": 5.18,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.nic.loan/"
+  },
+  "loans": {
+   "reg": 90.2,
+   "renew": 90.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "lol": {
+   "reg": 25.2,
+   "renew": 20.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.centralnic.com/lol/"
+  },
+  "love": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.registry.love/rdap/"
+  },
+  "ltd": {
+   "reg": 24.2,
+   "renew": 24.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "luxe": {
+   "reg": 15.2,
+   "renew": 15.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.nic.luxe/"
+  },
+  "maison": {
+   "reg": 44.2,
+   "renew": 44.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "management": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "market": {
+   "reg": 34.2,
+   "renew": 34.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "marketing": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "markets": {
+   "reg": 15.2,
+   "renew": 15.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "mb.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "mba": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "me": {
+   "reg": 16.56,
+   "renew": 16.56,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "me.uk": {
+   "reg": 5.3,
+   "renew": 5.3,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.nominet.uk/uk/"
+  },
+  "media": {
+   "reg": 35.2,
+   "renew": 35.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "meme": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-10-08",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "memorial": {
+   "reg": 40.2,
+   "renew": 40.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "men": {
+   "reg": 4.18,
+   "renew": 5.18,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.nic.men/"
+  },
+  "miami": {
+   "reg": 18.2,
+   "renew": 18.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.miami/"
+  },
+  "mobi": {
+   "reg": 40.2,
+   "renew": 40.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "moda": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "mom": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.centralnic.com/mom/"
+  },
+  "money": {
+   "reg": 27.2,
+   "renew": 27.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "monster": {
+   "reg": 12.3,
+   "renew": 10.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.centralnic.com/monster/"
+  },
+  "mortgage": {
+   "reg": 48.2,
+   "renew": 48.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "mov": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-10-08",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "movie": {
+   "reg": 270.2,
+   "renew": 270.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "mx": {
+   "reg": 30.7,
+   "renew": 30.7,
+   "seen": "2026-10-13",
+   "rdap": null
+  },
+  "navy": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "nb.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "net": {
+   "reg": 11.86,
+   "renew": 11.86,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.verisign.com/net/v1/"
+  },
+  "net.ai": {
+   "reg": 80,
+   "renew": 80,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "net.co": {
+   "reg": 15,
+   "renew": 15,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.registry.co/co/"
+  },
+  "net.nz": {
+   "reg": 15.6,
+   "renew": 15.6,
+   "seen": "2026-10-09",
+   "rdap": null
+  },
+  "net.uk": {
+   "reg": 5.3,
+   "renew": 5.3,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.nominet.uk/uk/"
+  },
+  "network": {
+   "reg": 27.2,
+   "renew": 27.2,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "new": {
+   "reg": 400.2,
+   "renew": 400.2,
+   "seen": "2026-10-09",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "news": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "nexus": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-10-09",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "ngo": {
+   "reg": 15.2,
+   "renew": 15.2,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.publicinterestregistry.org/rdap/",
+   "note": "NGO validation required",
+   "gate": true
+  },
+  "ninja": {
+   "reg": 24.2,
+   "renew": 24.2,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "nl.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "nom.co": {
+   "reg": 15,
+   "renew": 15,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.registry.co/co/"
+  },
+  "ns.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "nt.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "nu.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "nz": {
+   "reg": 15.6,
+   "renew": 15.6,
+   "seen": "2026-10-13",
+   "rdap": null
+  },
+  "observer": {
+   "reg": 9.2,
+   "renew": 9.2,
+   "seen": "2026-09-27",
+   "rdap": "https://rdap.registry.click/rdap/"
+  },
+  "off.ai": {
+   "reg": 80,
+   "renew": 80,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "on.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "ong": {
+   "reg": 15.2,
+   "renew": 15.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.publicinterestregistry.org/rdap/",
+   "note": "NGO validation required",
+   "gate": true
+  },
+  "onl": {
+   "reg": 18.2,
+   "renew": 18.2,
+   "seen": "2026-09-30",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "online": {
+   "reg": 4.99,
+   "renew": 27.7,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.radix.host/rdap/"
+  },
+  "org": {
+   "reg": 8.5,
+   "renew": 11.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.publicinterestregistry.org/rdap/"
+  },
+  "org.ai": {
+   "reg": 80,
+   "renew": 80,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "org.mx": {
+   "reg": 15.15,
+   "renew": 15.15,
+   "seen": "2026-10-10",
+   "rdap": null
+  },
+  "org.nz": {
+   "reg": 15.6,
+   "renew": 15.6,
+   "seen": "2026-10-10",
+   "rdap": null
+  },
+  "org.uk": {
+   "reg": 5.3,
+   "renew": 5.3,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.nominet.uk/uk/"
+  },
+  "organic": {
+   "reg": 66.2,
+   "renew": 66.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "page": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-10-10",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "partners": {
+   "reg": 55.2,
+   "renew": 55.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "parts": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "party": {
+   "reg": 4.18,
+   "renew": 5.18,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.nic.party/"
+  },
+  "pe.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "pet": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "phd": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-10",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "photography": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "photos": {
+   "reg": 23.2,
+   "renew": 23.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "pics": {
+   "reg": 25.2,
+   "renew": 20.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.centralnic.com/pics/"
+  },
+  "pictures": {
+   "reg": 12.2,
+   "renew": 12.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "pink": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "pizza": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "place": {
+   "reg": 17.2,
+   "renew": 17.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "plumbing": {
+   "reg": 56.2,
+   "renew": 56.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "plus": {
+   "reg": 42.2,
+   "renew": 42.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "poker": {
+   "reg": 52.2,
+   "renew": 52.2,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "porn": {
+   "reg": 95.2,
+   "renew": 95.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.nic.porn/",
+   "adult": true
+  },
+  "press": {
+   "reg": 62.2,
+   "renew": 62.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.radix.host/rdap/"
+  },
+  "pro": {
+   "reg": 21.2,
+   "renew": 21.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "productions": {
+   "reg": 31.2,
+   "renew": 31.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "prof": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-11",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "promo": {
+   "reg": 19.2,
+   "renew": 19.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "properties": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "protection": {
+   "reg": 2000.2,
+   "renew": 2000.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.centralnic.com/protection/"
+  },
+  "pub": {
+   "reg": 31.2,
+   "renew": 31.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "qc.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "racing": {
+   "reg": 10.18,
+   "renew": 10.18,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.nic.racing/"
+  },
+  "realty": {
+   "reg": 280.2,
+   "renew": 280.2,
+   "seen": "2026-10-07",
+   "rdap": "https://rdap.registry.click/rdap/"
+  },
+  "recipes": {
+   "reg": 60.2,
+   "renew": 60.2,
+   "seen": "2026-10-11",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "red": {
+   "reg": 18.2,
+   "renew": 18.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "rehab": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "reise": {
+   "reg": 75.2,
+   "renew": 75.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "reisen": {
+   "reg": 16.2,
+   "renew": 16.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "rent": {
+   "reg": 45.2,
+   "renew": 45.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.centralnic.com/rent/"
+  },
+  "rentals": {
+   "reg": 34.2,
+   "renew": 34.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "repair": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "report": {
+   "reg": 19.2,
+   "renew": 19.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "republican": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "rest": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.registry.bar/rdap/"
+  },
+  "restaurant": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "review": {
+   "reg": 10.18,
+   "renew": 10.18,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.nic.review/"
+  },
+  "reviews": {
+   "reg": 48.2,
+   "renew": 48.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "rip": {
+   "reg": 18.2,
+   "renew": 18.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "rocks": {
+   "reg": 17.2,
+   "renew": 17.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "rodeo": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.rodeo/"
+  },
+  "rsvp": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-10-12",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "run": {
+   "reg": 21.2,
+   "renew": 21.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "sale": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "salon": {
+   "reg": 44.2,
+   "renew": 44.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "sarl": {
+   "reg": 5.2,
+   "renew": 5.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "school": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "schule": {
+   "reg": 22.2,
+   "renew": 22.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "science": {
+   "reg": 10.18,
+   "renew": 10.18,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.nic.science/"
+  },
+  "security": {
+   "reg": 2000.2,
+   "renew": 2000.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.centralnic.com/security/"
+  },
+  "select": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.select/"
+  },
+  "services": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "sex": {
+   "reg": 95.2,
+   "renew": 95.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.nic.sex/",
+   "adult": true
+  },
+  "sh": {
+   "reg": 45,
+   "renew": 45,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "shoes": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "shop": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.gmoregistry.net/rdap/"
+  },
+  "shopping": {
+   "reg": 23.2,
+   "renew": 23.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "show": {
+   "reg": 34.2,
+   "renew": 34.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "singles": {
+   "reg": 26.2,
+   "renew": 26.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "site": {
+   "reg": 4.99,
+   "renew": 27.7,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.radix.host/rdap/"
+  },
+  "sk.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "ski": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "soccer": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "social": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "software": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "solar": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-09-23",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "solutions": {
+   "reg": 24.2,
+   "renew": 24.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "soy": {
+   "reg": 18.2,
+   "renew": 18.2,
+   "seen": "2026-09-23",
+   "rdap": "https://pubapi.registry.google/rdap/"
+  },
+  "space": {
+   "reg": 4.99,
+   "renew": 25.2,
+   "seen": "2026-09-23",
+   "rdap": "https://rdap.radix.host/rdap/"
+  },
+  "storage": {
+   "reg": 500.2,
+   "renew": 500.2,
+   "seen": "2026-09-23",
+   "rdap": "https://rdap.centralnic.com/storage/"
+  },
+  "store": {
+   "reg": 4.99,
+   "renew": 42.2,
+   "seen": "2026-10-09",
+   "rdap": "https://rdap.radix.host/rdap/"
+  },
+  "stream": {
+   "reg": 4.18,
+   "renew": 5.18,
+   "seen": "2026-09-23",
+   "rdap": "https://rdap.nic.stream/"
+  },
+  "studio": {
+   "reg": 31.2,
+   "renew": 31.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "style": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-09-23",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "supplies": {
+   "reg": 19.2,
+   "renew": 19.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "supply": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "support": {
+   "reg": 21.2,
+   "renew": 21.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "surf": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.surf/"
+  },
+  "surgery": {
+   "reg": 42.2,
+   "renew": 42.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "systems": {
+   "reg": 27.2,
+   "renew": 27.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "tax": {
+   "reg": 52.2,
+   "renew": 52.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "taxi": {
+   "reg": 48.2,
+   "renew": 48.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "team": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "tech": {
+   "reg": 9.99,
+   "renew": 49.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.radix.host/rdap/"
+  },
+  "technology": {
+   "reg": 22.2,
+   "renew": 22.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "tennis": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "theater": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "theatre": {
+   "reg": 500.2,
+   "renew": 500.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.centralnic.com/theatre/"
+  },
+  "tienda": {
+   "reg": 46.2,
+   "renew": 46.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "tips": {
+   "reg": 24.2,
+   "renew": 24.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "tires": {
+   "reg": 70.2,
+   "renew": 70.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "today": {
+   "reg": 22.2,
+   "renew": 22.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "tools": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "tours": {
+   "reg": 48.2,
+   "renew": 48.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "town": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-09-24",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "toys": {
+   "reg": 50.2,
+   "renew": 50.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "trade": {
+   "reg": 4.18,
+   "renew": 5.18,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.nic.trade/"
+  },
+  "trading": {
+   "reg": 16.2,
+   "renew": 16.2,
+   "seen": "2026-10-08",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "training": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "travel": {
+   "reg": 115.2,
+   "renew": 115.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "tv": {
+   "reg": 25,
+   "renew": 25,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.nic.tv/"
+  },
+  "uk": {
+   "reg": 5.3,
+   "renew": 5.3,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.nominet.uk/uk/"
+  },
+  "university": {
+   "reg": 48.2,
+   "renew": 48.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "uno": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.radix.host/rdap/"
+  },
+  "us": {
+   "reg": 6.5,
+   "renew": 6.5,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.nic.us/",
+   "note": "US nexus required (US residents and businesses qualify)"
+  },
+  "vacations": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "ventures": {
+   "reg": 46.2,
+   "renew": 46.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "vet": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "viajes": {
+   "reg": 35.2,
+   "renew": 35.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "video": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "villas": {
+   "reg": 46.2,
+   "renew": 46.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "vin": {
+   "reg": 46.2,
+   "renew": 46.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "vip": {
+   "reg": 15.2,
+   "renew": 15.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.nic.vip/"
+  },
+  "vision": {
+   "reg": 35.2,
+   "renew": 35.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "vodka": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.vodka/"
+  },
+  "vote": {
+   "reg": 70.2,
+   "renew": 70.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "voyage": {
+   "reg": 45.2,
+   "renew": 45.2,
+   "seen": "2026-09-25",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "watch": {
+   "reg": 34.2,
+   "renew": 34.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "webcam": {
+   "reg": 10.18,
+   "renew": 10.18,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.nic.webcam/"
+  },
+  "website": {
+   "reg": 20.2,
+   "renew": 20.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.radix.host/rdap/"
+  },
+  "wedding": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.wedding/"
+  },
+  "wiki": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-03",
+   "rdap": "https://rdap.nic.wiki/"
+  },
+  "win": {
+   "reg": 4.18,
+   "renew": 5.18,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.nic.win/"
+  },
+  "wine": {
+   "reg": 46.2,
+   "renew": 46.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "work": {
+   "reg": 10.2,
+   "renew": 10.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.nic.work/"
+  },
+  "works": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "world": {
+   "reg": 32.2,
+   "renew": 32.2,
+   "seen": "2026-10-12",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "wtf": {
+   "reg": 28.2,
+   "renew": 28.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  },
+  "xxx": {
+   "reg": 95.2,
+   "renew": 95.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.nic.xxx/",
+   "adult": true
+  },
+  "xyz": {
+   "reg": 12.3,
+   "renew": 11.2,
+   "seen": "2026-10-13",
+   "rdap": "https://rdap.centralnic.com/xyz/"
+  },
+  "yk.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "yoga": {
+   "reg": 25.2,
+   "renew": 25.2,
+   "seen": "2026-10-10",
+   "rdap": "https://rdap.nic.yoga/"
+  },
+  "yt.ca": {
+   "reg": 9.19,
+   "renew": 9.19,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.ca.fury.ca/rdap/",
+   "note": "Canadian presence required",
+   "gate": true
+  },
+  "zone": {
+   "reg": 30.2,
+   "renew": 30.2,
+   "seen": "2026-09-26",
+   "rdap": "https://rdap.identitydigital.services/rdap/"
+  }
+ }
+}

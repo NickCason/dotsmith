@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>dotsmith: domains where the extension finishes the word</title>
+  <meta name="description" content="Find domain hacks like ga.me and ta.co, words whose ending is a domain extension. Live availability from each registry, Cloudflare prices.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f3f5fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101524" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#list">Skip to results</a>
+  <header class="top">
+    <a class="mark" href="./" aria-label="dotsmith, start over">dot<span class="mark-dot" aria-hidden="true"></span>smith</a>
+    <nav class="modes" aria-label="What to do">
+      <button type="button" data-mode="hacks" aria-pressed="true">Find hacks</button>
+      <button type="button" data-mode="browse" aria-pressed="false">Browse<span class="long"> an extension</span></button>
+      <button type="button" data-mode="list" aria-pressed="false">Check names</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="ask" id="ask" aria-label="Search settings">
+      <p class="lead">Loading 96,000 words and 430 extensions&hellip;</p>
+    </section>
+
+    <section class="tally" id="tally" aria-label="Progress" hidden>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="tally-controls">
+        <button type="button" class="run" id="run-toggle">Pause</button>
+        <div class="seg" role="group" aria-label="Show">
+          <button type="button" data-view="open" aria-pressed="true">Open</button>
+          <button type="button" data-view="all" aria-pressed="false">All</button>
+        </div>
+        <label class="sort"><span class="sort-label">Sort</span>
+          <select id="sort" aria-label="Sort">
+            <option value="common">Most familiar words</option>
+            <option value="short">Shortest</option>
+            <option value="price">Cheapest</option>
+            <option value="alpha">A to Z</option>
+            <option value="tld">By extension</option>
+            <option value="input" hidden>As typed</option>
+          </select>
+        </label>
+      </div>
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+    </section>
+
+    <ol class="list" id="list" aria-label="Results"></ol>
+    <div class="more" id="more"></div>
+
+    <section class="legend" aria-label="What the dots mean">
+      <h2>Reading the dots</h2>
+      <ul>
+        <li><span class="dot s-open"></span>Open: the registry has no registration. Short names can still be premium-priced; Cloudflare shows the price at checkout.</li>
+        <li><span class="dot s-likely"></span>Likely open: no DNS for it yet; waiting on the registry to confirm.</li>
+        <li><span class="dot s-premium"></span>Premium: buyable, at a price the registry sets.</li>
+        <li><span class="dot s-reserved"></span>Reserved: unregistered, but the registry won't sell it.</li>
+        <li><span class="dot s-taken"></span>Taken.</li>
+        <li><span class="dot s-unknown"></span>Couldn't tell: lookups failed. They retry next time.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot" id="foot">
+    <p>Availability comes from DNS and each registry's own RDAP server, asked straight from your browser. Prices are Cloudflare's at-cost list <span id="price-date"></span>(via <a href="https://cfdomainpricing.com/">cfdomainpricing.com</a>). Nothing you search leaves your browser except those lookups.</p>
+    <p>Words: <a href="http://wordlist.aspell.net/">SCOWL</a> ranked by <a href="https://github.com/rspeer/wordfreq">wordfreq</a>. Type: <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible Next</a>, drawn so letters can't be mistaken for each other. <a href="https://github.com/NickCason/dotsmith">Source, CLI and Claude tool</a>.</p>
+  </footer>
+
+  <div class="pop" id="pop" role="dialog" aria-modal="false" hidden></div>
+  <button type="button" class="saved-pill" id="saved-pill" hidden></button>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></div>
+</body>
+</html>

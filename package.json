@@ -1,0 +1,32 @@
+{
+  "name": "dotsmith",
+  "version": "1.0.0",
+  "description": "Find domain hacks where the extension finishes the word (ga.me, ta.co): live availability, Cloudflare prices, CLI + MCP server + web app.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "dotsmith": "bin/dotsmith.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/core.test.mjs",
+    "build": "node scripts/build-site.mjs",
+    "serve": "node bin/dotsmith.js serve",
+    "mcp": "node bin/dotsmith.js mcp",
+    "update-tlds": "node scripts/update-tlds.mjs",
+    "build-words": "python3 scripts/build-words.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NickCason/dotsmith.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1",
+    "wordlist-english": "^1.2.1"
+  }
+}
