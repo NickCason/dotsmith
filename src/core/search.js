@@ -4,9 +4,13 @@
 //   hacks  - words whose ending is an extension ("game" -> ga.me, "taco" -> ta.co)
 //   browse - one extension, labels drawn from: hacks | words | letters | pattern
 //   list   - names typed or pasted; bare words expand to every hack split
+//   ideas  - free text (phrases, keywords, a brand, initials) -> names seven ways (ideas.js)
 
 import { EXTRA_TIER } from './words.js';
-import { tldInfo, splitDomain, isPromo } from './tlds.js';
+import { tldInfo, splitDomain } from './tlds.js';
+import { makeItem } from './item.js';
+import { brainstorm } from './ideas.js';
+import { tldRank, sayScore, bestScore } from './rank.js';
 
 export const DEFAULTS = Object.freeze({
   mode: 'hacks',
@@ -28,6 +32,7 @@ export const DEFAULTS = Object.freeze({
   source: 'hacks',
   pattern: 'CVC',
   text: '',
+  kinds: null, // ideas mode: which kinds of idea (null = all)
   sort: 'common',
   limit: 5000,
 });
@@ -45,6 +50,7 @@ export function normalize(o = {}) {
   n.tldLen = range(n.tldLen, DEFAULTS.tldLen);
   n.tlds = n.tlds == null ? null : list(n.tlds); // [] = none picked
   n.extraTlds = list(n.extraTlds);
+  n.kinds = list(n.kinds);
   n.tld = String(n.tld || '').toLowerCase().replace(/^\./, '');
   n.maxPrice = num(n.maxPrice);
   n.maxRenew = num(n.maxRenew);
@@ -110,21 +116,7 @@ export function passesTld(t, o, explicit = false) {
   return true;
 }
 
-function item(t, label, word, z, tier) {
-  return {
-    domain: `${label}.${t.tld}`,
-    label,
-    tld: t.tld,
-    word: word || null,
-    z: z ?? null,
-    extra: tier === EXTRA_TIER,
-    reg: t.reg,
-    renew: t.renew,
-    promo: isPromo(t),
-    cf: t.cf,
-    note: t.note || null,
-  };
-}
+const item = makeItem;
 
 /**
  * @returns {{items: object[], tlds: object[], total: number, truncated: boolean, warnings: string[]}}
@@ -142,11 +134,15 @@ export function generate(data, input) {
     items = browse(data, o, t, warnings);
   } else if (o.mode === 'list') {
     ({ items, tlds } = fromList(data, o, warnings));
+  } else if (o.mode === 'ideas') {
+    tlds = selectTlds(data, { ...o, mode: 'hacks' }).filter((t) => !t.tld.includes('.'));
+    items = brainstorm(data, o, tlds);
+    if (!input.sort || input.sort === 'common') o.sort = 'best';
   } else {
     tlds = selectTlds(data, o).filter((t) => !t.tld.includes('.'));
     items = hacks(data, o, tlds);
   }
-  sortItems(items, o.sort);
+  sortItems(items, o.sort, o.seed);
   const total = items.length;
   const truncated = total > o.limit;
   if (truncated) items = items.slice(0, o.limit);
@@ -313,9 +309,27 @@ const SORTS = {
   price: (a, b) => price(a) - price(b) || (b.z ?? -1) - (a.z ?? -1) || a.domain.localeCompare(b.domain),
   alpha: (a, b) => a.domain.localeCompare(b.domain),
   tld: (a, b) => a.tld.localeCompare(b.tld) || (b.z ?? -1) - (a.z ?? -1) || a.domain.localeCompare(b.domain),
+  // Blended: idea relevance, familiar word, familiar extension, short, cheap.
+  best: (a, b) => bestScore(b) - bestScore(a) || a.domain.localeCompare(b.domain),
+  // Best-known extensions first (.com, .co, .io, .app...).
+  popular: (a, b) => tldRank(a.tld) - tldRank(b.tld) || (b.z ?? -1) - (a.z ?? -1) || a.domain.length - b.domain.length,
+  // Easiest to say out loud.
+  say: (a, b) => sayScore(b.domain) - sayScore(a.domain) || a.domain.length - b.domain.length,
 };
 const price = (x) => (x.reg == null ? 1e9 : x.reg);
 
-export function sortItems(items, how = 'common') {
+/** Stable shuffle: the same order until the seed changes. */
+function shuffle(items, seed) {
+  let h = seed >>> 0 || 1;
+  const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)), (h >>>= 0), h / 4294967296);
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+export function sortItems(items, how = 'common', seed = 1) {
+  if (how === 'random') return shuffle(items, seed);
   return items.sort(SORTS[how] || SORTS.common);
 }

@@ -5,6 +5,7 @@ import { DEFAULTS, generate, passesTld } from './core/search.js';
 import { isGood } from './core/check.js';
 import { commonness } from './core/words.js';
 import { tldInfo, isPromo } from './core/tlds.js';
+import { KINDS, ALL_KINDS } from './core/ideas.js';
 import { loadAll, makeChecker } from './engine.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -42,6 +43,7 @@ const MODE_DEFAULTS = {
   hacks: {},
   browse: { wordLen: [3, 10], labelLen: [1, 12], maxPrice: null },
   list: { maxPrice: null, sort: 'input' },
+  ideas: { sort: 'best' },
 };
 
 const state = {
@@ -58,6 +60,7 @@ const state = {
   run: { paused: true },
   saved: loadSaved(),
   editing: null,
+  seed: 1,
 };
 
 const opts = () => ({ ...DEFAULTS, ...MODE_DEFAULTS[state.mode], ...state.opts[state.mode] });
@@ -87,6 +90,7 @@ const PARAMS = {
   pat: ['pattern', 'str'],
   q: ['text', 'str'],
   so: ['sort', 'str'],
+  k: ['kinds', 'list'],
 };
 
 function readURL() {
@@ -227,6 +231,34 @@ function renderAsk() {
     kids.push(
       h('span', { class: 'ext-price' }, t?.cf === false ? `.${o.tld} isn't sold on Cloudflare, so there's no price, but availability still comes from its registry.` : t ? `.${o.tld} is ${fmt(t.reg)} a year at Cloudflare${t.renew !== t.reg ? `, then ${fmt(t.renew)} to renew` : ''}.${t.note ? ` ${t.note}.` : ''}` : ''),
     );
+  } else if (state.mode === 'ideas') {
+    kids.push(h('p', { class: 'lead' }, 'Turn your words into domains.'));
+    const area = h('textarea', {
+      class: 'paste idea-input',
+      id: 'idea',
+      rows: '2',
+      spellcheck: 'false',
+      autocapitalize: 'none',
+      'aria-label': 'Your words',
+      placeholder: 'A phrase, some keywords, a brand or initials\ne.g. diagnostic code, DIY home repair, NCE',
+      onkeydown: (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          runIdeas();
+        }
+      },
+    });
+    area.value = o.text || '';
+    kids.push(area);
+    const kinds = o.kinds?.length ? o.kinds : ALL_KINDS;
+    const kindsText = kinds.length === ALL_KINDS.length ? 'all seven kinds of idea' : kinds.length === 1 ? KINDS[kinds[0]].name + ' ideas' : `${kinds.length} kinds of idea`;
+    kids.push(
+      h('div', { class: 'paste-row' }, h('button', { type: 'button', class: 'btn primary', onclick: runIdeas }, 'Find ideas'), h('span', { class: 'hint-inline' }, 'Separate several ideas with commas or new lines. Type initials in capitals.')),
+    );
+    const sub = h('p', { class: 'sub' }, 'Using ', tok(kindsText, 'kinds', 'Kinds of idea'), ' on ', tok(tldPhrase(o), 'tlds', 'Extensions'), o.maxPrice == null ? ', at ' : ', under ', tok(priceText(o), 'price', 'First-year price'), o.maxPrice == null ? '.' : ' the first year.');
+    const reset = resetButton();
+    if (reset) sub.append(reset);
+    kids.push(sub);
   } else {
     kids.push(h('p', { class: 'lead' }, 'Check names you already have in mind.'));
     const area = h('textarea', {
@@ -287,6 +319,11 @@ function resetButton() {
 
 function runList() {
   setOpt({ text: $('#paste').value });
+  regenerate();
+}
+
+function runIdeas() {
+  setOpt({ text: $('#idea').value });
   regenerate();
 }
 
@@ -410,7 +447,44 @@ function priceSlider(label, value, onChange) {
   return h('div', { class: 'field' }, h('label', {}, label, ': ', out), input);
 }
 
+const KIND_EXAMPLES = {
+  hack: 'dash → dash.ing, da.sh',
+  split: 'diagnostic code → diagnostic.codes',
+  family: 'dash → slapda.sh, balderda.sh',
+  word: 'ember → ember.dev, ember.app',
+  acronym: 'DIY home repair → dhr.co',
+  affix: 'getember.com, emberhq.dev',
+  short: 'diagnostic → diag.io, dgnstc.co',
+};
+
 const EDITORS = {
+  kinds: (pop) => {
+    const o = opts();
+    const on = new Set(o.kinds?.length ? o.kinds : ALL_KINDS);
+    pop.append(
+      h('h3', {}, 'Kinds of idea'),
+      h(
+        'div',
+        { class: 'choices' },
+        ALL_KINDS.map((k) =>
+          h(
+            'label',
+            { class: 'choice' },
+            h('input', {
+              type: 'checkbox',
+              checked: on.has(k),
+              onchange: (e) => {
+                e.target.checked ? on.add(k) : on.delete(k);
+                const list = ALL_KINDS.filter((x) => on.has(x));
+                apply({ kinds: list.length === ALL_KINDS.length ? [] : list.length ? list : ['hack'] });
+              },
+            }),
+            h('span', {}, `${KINDS[k].name[0].toUpperCase()}${KINDS[k].name.slice(1)}: ${KINDS[k].title.toLowerCase()}`, h('small', {}, KIND_EXAMPLES[k])),
+          ),
+        ),
+      ),
+    );
+  },
   wordLen: (pop) => rangeEditor('Word length', 'wordLen', 2, 20, state.mode === 'hacks' ? 'The whole word, extension included: ga.me is 4 letters.' : 'The whole word, extension included.')(pop),
   labelLen: (pop) => rangeEditor(state.mode === 'hacks' ? 'Letters before the dot' : 'Name length', 'labelLen', 1, 20, state.mode === 'hacks' ? 'One-letter names are almost always reserved by the registry; two-letter ones are often premium.' : null)(pop),
   price: (pop) => {
@@ -604,11 +678,11 @@ const EDITORS = {
 function regenerate() {
   cancelRun();
   const o = opts();
-  if (state.mode === 'list' && !String(o.text || '').trim()) {
+  if ((state.mode === 'list' || state.mode === 'ideas') && !String(o.text || '').trim()) {
     state.gen = { items: [], tlds: [], total: 0, warnings: [], options: o };
   } else {
     try {
-      state.gen = generate(state.data, { ...o, mode: state.mode, limit: 40000 });
+      state.gen = generate(state.data, { ...o, mode: state.mode, limit: 40000, seed: state.seed });
       state.gen.error = null;
     } catch (err) {
       state.gen = { items: [], tlds: [], total: 0, warnings: [], options: o, error: err.message };
@@ -679,6 +753,7 @@ function renderEmpty() {
   const g = state.gen;
   if (g.error) msg = `That didn't work: ${g.error}.`;
   else if (state.mode === 'list' && !g.items.length) msg = 'Type some names above and press Check names.';
+  else if (state.mode === 'ideas' && !String(opts().text || '').trim()) msg = 'Type a phrase, some keywords, a brand or initials above, then Find ideas.';
   else if (!g.items.length) msg = state.mode === 'hacks' && !hackTlds(opts()).length ? 'Pick at least one extension.' : 'Nothing matches these settings. Try a wider word length, more extensions or less common words.';
   else if (state.view === 'open') msg = state.run.done ? 'Every one of these is taken. Show All to see them, or widen the search.' : 'Checking. Unregistered names appear here as their answers come in.';
   if (msg) list.after(h('p', { class: 'empty', id: 'empty' }, msg));
@@ -730,8 +805,13 @@ function flags(it, r, st) {
 }
 
 function metaEl(it, r, st) {
-  const words = it.word && it.z != null ? commonness(it.z) : null;
-  return h('span', { class: 'meta' }, words, flags(it, r, st).map(([t, warn]) => h('em', { class: `flag${warn ? ' warn' : ''}` }, t)));
+  // Ideas say where they came from ("hack of dashing", "initials"); hacks say how common the word is.
+  const from = it.kind
+    ? h('span', { class: 'kind', title: KINDS[it.kind].title }, KINDS[it.kind].name)
+    : it.word && it.z != null
+      ? commonness(it.z)
+      : null;
+  return h('span', { class: 'meta' }, from, flags(it, r, st).map(([t, warn]) => h('em', { class: `flag${warn ? ' warn' : ''}` }, t)));
 }
 
 const STATUS_WORDS = {
@@ -858,7 +938,7 @@ async function recheck(it) {
 
 function startRun() {
   const items = state.gen.items;
-  state.run = { id: (state.run.id || 0) + 1, next: 0, inflight: 0, started: 0, settled: 0, budget: state.mode === 'list' ? Infinity : state.checkMode === 'cloudflare' ? AUTO_CHECKS * 5 : AUTO_CHECKS, paused: false, done: !items.length, queued: new Set() };
+  state.run = { id: (state.run.id || 0) + 1, next: 0, inflight: 0, started: 0, settled: 0, budget: state.mode === 'list' ? Infinity : state.checkMode === 'cloudflare' ? AUTO_CHECKS * 5 : state.data.cf ? AUTO_CHECKS * 3 : AUTO_CHECKS, paused: false, done: !items.length, queued: new Set() };
   pump();
   renderTally();
 }
@@ -940,20 +1020,23 @@ function renderTally() {
   }
   const count = $('#count');
   const cfLive = state.checkMode === 'cloudflare';
+  const snap = state.data.cf;
+  const knowsPremium = cfLive || !!snap;
   const waiting = confirming ? ` Registries are still confirming ${confirming.toLocaleString()}.` : '';
   const strong = h('strong', {}, plural(good, 'name'));
-  const what = cfLive ? 'available at the standard price' : 'look unregistered';
-  const extra = `${taken.toLocaleString()} taken${cfLive ? `, ${premium.toLocaleString()} premium` : ''}`;
+  const what = cfLive ? 'available at the standard price' : knowsPremium ? 'look buyable at the standard price' : 'look unregistered';
+  const extra = `${taken.toLocaleString()} taken${knowsPremium ? `, ${premium.toLocaleString()} premium` : ''}`;
   if (!total) count.textContent = '';
   else if (answered >= total) count.replaceChildren(strong, ` ${what}, out of ${total.toLocaleString()}: ${extra}.${waiting}`);
   else count.replaceChildren(strong, ` ${what} so far. Checked ${answered.toLocaleString()} of ${total.toLocaleString()}: ${extra}${run.paused ? ', paused' : ''}.${waiting}`);
   const seg = $('.seg button[data-view="open"]');
-  seg.textContent = cfLive ? 'Buyable' : 'Unregistered';
-  $('.seg button[data-view="premium"]').hidden = !cfLive;
+  seg.textContent = knowsPremium ? 'Buyable' : 'Unregistered';
+  $('.seg button[data-view="premium"]').hidden = !knowsPremium;
   if (cfLive) $('#legend-open').replaceChildren(h('span', { class: 'dot s-open' }), 'Available: Cloudflare can register it now at the price shown (checked live).');
-  $('#caveat').textContent =
-    state.checkMode === 'cloudflare'
-      ? 'Checked live with Cloudflare: “available” names cost the price shown, and premium names are marked.'
+  $('#caveat').textContent = cfLive
+    ? 'Checked live with Cloudflare: “available” names cost the price shown. Premium names are marked; Cloudflare only reveals their price in your signed-in cart.'
+    : snap
+      ? `Premium names come from a Cloudflare check on ${snap.checked}. Cloudflare doesn’t publish premium prices anywhere but its checkout: add one to your signed-in cart to see it.`
       : 'Unregistered isn’t the same as cheap. Registries charge premium prices for many short or common names, and only your signed-in Cloudflare cart shows them.';
   const btn = $('#run-toggle');
   btn.hidden = !total || run.done;
@@ -1134,6 +1217,7 @@ function wire() {
     }),
   );
   $('#sort').addEventListener('change', (e) => {
+    if (e.target.value === 'random') state.seed = (Date.now() & 0x7fffffff) || 1;
     setOpt({ sort: e.target.value });
     regenerate();
   });

@@ -251,6 +251,25 @@ main {
   margin-top: 0.75rem;
 }
 
+.idea-input {
+  min-height: 0;
+  margin-bottom: 0;
+}
+
+.hint-inline {
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+
+.paste-row + .sub {
+  margin-top: 1rem;
+}
+
+.kind {
+  color: var(--ink-2);
+  font-style: normal;
+}
+
 /* ---------- buttons ---------- */
 
 .btn,

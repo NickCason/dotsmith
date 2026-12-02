@@ -4,6 +4,7 @@
 import { parseWords } from './core/words.js';
 import { parseTlds, parseRdap, splitDomain, tldInfo, rdapGroup } from './core/tlds.js';
 import { createChecker, dohLookup, memoryCache } from './core/check.js';
+import { parseSnapshot } from './core/snapshot.js';
 
 async function get(url, as = 'text') {
   const res = await fetch(url);
@@ -12,11 +13,16 @@ async function get(url, as = 'text') {
 }
 
 export async function loadAll() {
-  const [w, t, r] = await Promise.all([get('./data/words.dat'), get('./data/tlds.json', 'json'), get('./data/rdap.json', 'json')]);
-  return { words: parseWords(w), tlds: parseTlds(t), rdap: parseRdap(r) };
+  const [w, t, r, c] = await Promise.all([
+    get('./data/words.dat'),
+    get('./data/tlds.json', 'json'),
+    get('./data/rdap.json', 'json'),
+    get('./data/cf-status.json', 'json').catch(() => null), // optional
+  ]);
+  return { words: parseWords(w), tlds: parseTlds(t), rdap: parseRdap(r), cf: parseSnapshot(c) };
 }
 
-const CACHE_KEY = 'dotsmith.results.v1';
+const CACHE_KEY = 'dotsmith.results.v2';
 
 function persistentCache() {
   const cache = memoryCache(12000);
@@ -58,6 +64,7 @@ export async function makeChecker(data) {
     gateKey: (host) => rdapGroup(data, host),
     split: (d) => splitDomain(data, d),
     cache: persistentCache(),
+    snapshot: data.cf,
   });
   return { checker, mode: 'browser' };
 }

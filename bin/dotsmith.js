@@ -11,6 +11,7 @@ const HELP = `dotsmith - domain hacks where the extension finishes the word (ga.
 Usage
   dotsmith hacks [options]           words whose ending is an extension
   dotsmith browse <ext> [options]    what's open on one extension
+  dotsmith ideas "<text>" [options]  turn a phrase, keywords, a brand or initials into names
   dotsmith check <names...>          check names; a bare word expands to every split ("-" = stdin)
   dotsmith tlds [options]            Cloudflare extensions and prices
   dotsmith serve [--port 8765] [--host 127.0.0.1]   web app + Cloudflare live mode
@@ -31,10 +32,11 @@ Filters
       --no-restricted   hide extensions with eligibility rules (.us nexus, .ca presence)
   -s, --source hacks|words|letters|pattern    (browse) where labels come from
       --pattern CVCV    (browse) C consonant, V vowel, ? letter, # digit, * either
+      --kinds hack,split  (ideas) hack, split, family, word, acronym, affix, short (default: all)
 
 Output
   -n, --limit 50        results to show
-      --sort common|short|price|alpha|tld
+      --sort best|common|short|price|popular|say|alpha|tld|random
       --all             include taken names
       --premium         include registry-premium names (skipped by default: they cost far more)
       --no-check        list candidates without checking
@@ -52,6 +54,8 @@ Examples
   dotsmith browse dev -s words -l 3-5
   dotsmith browse ing -s pattern --pattern CC
   dotsmith check ga.me spr.ing taco
+  dotsmith ideas "diagnostic code"
+  dotsmith ideas "DIY home repair" --kinds hack,split,family
 `;
 
 const ALIASES = { w: 'word', l: 'label', e: 'ext', p: 'max-price', z: 'min-zipf', n: 'limit', s: 'source', h: 'help' };
@@ -91,6 +95,8 @@ function toSearch(cmd, pos, o) {
   const maxPrice = o['max-price'] === undefined ? 250 : Number(o['max-price']) || null;
   const s = {
     mode: cmd === 'check' ? 'list' : cmd,
+    kinds: o.kinds,
+    seed: (Date.now() & 0x7fffffff) || 1,
     wordLen: o.word,
     labelLen: o.label,
     tlds: o.ext,
@@ -123,6 +129,12 @@ function toSearch(cmd, pos, o) {
     if (!o.label && o.source && o.source !== 'hacks') s.labelLen = o.source === 'letters' ? [1, 2] : [2, 8];
     if (o['max-price'] === undefined) s.maxPrice = null;
   }
+  if (cmd === 'ideas') {
+    s.text = pos.join(' ');
+    if (!s.text.trim()) throw new Error('ideas needs some text: dotsmith ideas "diagnostic code"');
+    s.want = Number(o.limit) || 60;
+    s.maxChecks = o['max-checks'] ?? 600;
+  }
   if (cmd === 'check') {
     s.text = pos.join(' ');
     s.maxPrice = o['max-price'] === undefined ? null : maxPrice;
@@ -150,7 +162,7 @@ function printTable(out) {
     const word = { open: 'unregistered', likely: 'probably' }[r.status] || r.status;
     const st = r.status ? c(COLOR[r.status] || 0, word.padEnd(12)) : c(90, 'unchecked'.padEnd(12));
     const price = typeof r.price === 'string' ? c(33, 'at checkout') : r.price ? `$${fmt(r.price.first_year)}${r.price.renewal !== r.price.first_year ? `/$${fmt(r.price.renewal)}` : ''}${r.price.promo ? '*' : ''}` : c(90, 'no CF price');
-    const extra = [r.commonness ? c(90, r.commonness) : '', r.kind ? c(90, r.kind) : '', r.cloudflare ? c(33, r.cloudflare) : '', r.eligibility ? c(33, r.eligibility) : '', r.hint ? c(35, r.hint) : '', r.note ? c(90, r.note) : '']
+    const extra = [r.idea ? c(36, r.idea) : '', r.idea ? '' : r.commonness ? c(90, r.commonness) : '', r.kind ? c(90, r.kind) : '', r.cloudflare ? c(33, r.cloudflare) : '', r.eligibility ? c(33, r.eligibility) : '', r.hint ? c(35, r.hint) : '', r.note ? c(90, r.note) : '']
       .filter(Boolean)
       .join('  ');
     console.log(`${dom}${pad}${st} ${price.padEnd(tty ? 14 : 14)} ${extra}`);
@@ -203,7 +215,7 @@ async function main() {
   if (cmd === 'mcp') return (await import('../src/node/mcp.js')).startMcp();
   if (cmd === 'serve') return (await import('../src/node/serve.js')).startServer({ port: Number(o.port) || 8765, host: o.host || '127.0.0.1' });
   if (cmd === 'tlds') return cmdTlds(o);
-  if (!['hacks', 'browse', 'check'].includes(cmd)) throw new Error(`unknown command "${cmd}" (try: dotsmith help)`);
+  if (!['hacks', 'browse', 'check', 'ideas'].includes(cmd)) throw new Error(`unknown command "${cmd}" (try: dotsmith help)`);
   if (cmd === 'check' && (pos.length === 0 || pos[0] === '-')) pos.splice(0, pos.length, await readStdin());
 
   const env = await nodeChecker({ cf: o.cf === false ? 'off' : 'auto', useCache: !o.fresh });

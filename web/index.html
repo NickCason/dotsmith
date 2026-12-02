@@ -20,6 +20,7 @@
     <a class="mark" href="./" aria-label="dotsmith, start over">dot<span class="mark-dot" aria-hidden="true"></span>smith</a>
     <nav class="modes" aria-label="What to do">
       <button type="button" data-mode="hacks" aria-pressed="true">Find hacks</button>
+      <button type="button" data-mode="ideas" aria-pressed="false">Ideas<span class="long"> from your words</span></button>
       <button type="button" data-mode="browse" aria-pressed="false">Browse<span class="long"> an extension</span></button>
       <button type="button" data-mode="list" aria-pressed="false">Check names</button>
     </nav>
@@ -44,11 +45,15 @@
         </div>
         <label class="sort"><span class="sort-label">Sort</span>
           <select id="sort" aria-label="Sort">
+            <option value="best">Best match</option>
             <option value="common">Most familiar words</option>
             <option value="short">Shortest</option>
             <option value="price">Cheapest</option>
+            <option value="popular">Best-known extensions</option>
+            <option value="say">Easiest to say</option>
             <option value="alpha">A to Z</option>
             <option value="tld">By extension</option>
+            <option value="random">Shuffle</option>
             <option value="input" hidden>As typed</option>
           </select>
         </label>

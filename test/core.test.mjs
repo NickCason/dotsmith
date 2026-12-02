@@ -65,6 +65,44 @@ test('list: domains and bare words', () => {
   assert.ok(r.warnings.some((w) => w.includes('nonsense')));
 });
 
+test('ideas: phrases, splits, families, initials', () => {
+  const dc = generate(data, { mode: 'ideas', text: 'diagnostic code' });
+  const names = new Map(dc.items.map((i) => [i.domain, i.kind]));
+  assert.equal(names.get('diagnostic.codes'), 'split');
+  assert.equal(names.get('cod.ing'), 'hack', 'a form of the word (coding) as a hack');
+  assert.equal(names.get('diagnosticcode.com'), 'word');
+  assert.equal(names.get('dc.com'), 'acronym');
+  assert.equal(dc.options.sort, 'best');
+  assert.ok(dc.items.findIndex((i) => i.domain === 'diagnostic.codes') < 10, 'the split ranks near the top');
+
+  const home = generate(data, { mode: 'ideas', text: 'DIY home repair' });
+  const hn = new Set(home.items.map((i) => i.domain));
+  for (const d of ['home.repair', 'ho.me', 'dhr.co', 'home.work']) assert.ok(hn.has(d), d);
+
+  const caps = generate(data, { mode: 'ideas', text: 'NCE', kinds: ['acronym'] });
+  assert.ok(caps.items.length > 50 && caps.items.every((i) => i.kind === 'acronym' && i.label === 'nce'));
+
+  const only = generate(data, { mode: 'ideas', text: 'dash', kinds: ['family'] });
+  assert.ok(only.items.some((i) => i.domain === 'slapda.sh') && only.items.every((i) => i.kind === 'family'));
+
+  assert.equal(generate(data, { mode: 'ideas', text: '   ' }).items.length, 0);
+});
+
+test('sorts: best-known extensions, easiest to say, stable shuffle', async () => {
+  const { tldRank } = await import('../src/core/rank.js');
+  const r = generate(data, { mode: 'hacks', wordLen: [4, 5], sort: 'popular' });
+  const ranks = r.items.map((i) => tldRank(i.tld));
+  assert.ok(ranks.every((x, i) => i === 0 || ranks[i - 1] <= x), 'best-known extensions first');
+  assert.equal(r.items[0].tld, 'co');
+  const say = generate(data, { mode: 'list', text: 'xqzt.com sling.com', sort: 'say' });
+  assert.equal(say.items[0].domain, 'sling.com');
+  const a = generate(data, { mode: 'hacks', wordLen: [5, 5], sort: 'random', seed: 42 }).items.map((i) => i.domain);
+  const b = generate(data, { mode: 'hacks', wordLen: [5, 5], sort: 'random', seed: 42 }).items.map((i) => i.domain);
+  const c = generate(data, { mode: 'hacks', wordLen: [5, 5], sort: 'random', seed: 7 }).items.map((i) => i.domain);
+  assert.deepEqual(a, b);
+  assert.notDeepEqual(a, c);
+});
+
 test('splitDomain prefers known two-level suffixes', () => {
   assert.deepEqual(splitDomain(data, 'example.co.uk'), { domain: 'example.co.uk', label: 'example', tld: 'co.uk' });
   assert.equal(splitDomain(data, 'br.ing').tld, 'ing');
@@ -170,6 +208,25 @@ test('checker: a registry that keeps refusing is rested; names fall back to DNS-
   const later = await checker.check('kl.us');
   assert.equal(later.status, STATUS.LIKELY);
   assert.ok(requests <= 8, 'a rested registry is not asked again');
+});
+
+test('checker: a Cloudflare snapshot marks premium and held-back names without asking the registry', async () => {
+  const { parseSnapshot } = await import('../src/core/snapshot.js');
+  const snapshot = parseSnapshot({ checked: '2026-12-02', premium: { ing: 'be th' }, unavailable: { ing: 'k' } });
+  let rdapCalls = 0;
+  const checker = createChecker({
+    dns: async (d) => (d === 'go.ing' ? 'delegated' : 'nxdomain'),
+    rdapBase: () => 'https://rdap.example/',
+    split: (d) => splitDomain(data, d),
+    fetch: async () => (rdapCalls++, { status: 404, headers: { get: () => null } }),
+    snapshot,
+  });
+  assert.equal((await checker.check('be.ing')).status, STATUS.PREMIUM);
+  assert.equal((await checker.check('k.ing')).status, STATUS.RESERVED);
+  assert.equal(rdapCalls, 0, 'no registry lookups for snapshot names');
+  assert.equal((await checker.check('go.ing')).status, STATUS.TAKEN, 'DNS still wins: registered since the snapshot');
+  assert.equal((await checker.check('zz.ing')).status, STATUS.OPEN);
+  assert.equal(rdapCalls, 1);
 });
 
 test('HostGate: first come, first served within the rate', async () => {

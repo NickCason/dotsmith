@@ -67,6 +67,24 @@ const TOOLS = [
     },
   },
   {
+    name: 'brainstorm_domains',
+    description: `Turn free text (a phrase, keywords, a brand, or initials in CAPITALS; several ideas separated by commas or new lines) into candidate domains, seven ways: hack (an extension finishes your word, a form of it, or the whole phrase: dash -> dash.ing), split (your last word is the extension: diagnostic code -> diagnostic.codes), family (dictionary words built on yours, as hacks: dash -> slapda.sh), word (your words on every extension), acronym (initials), affix (get..., ...hq), short (shortened, vowels dropped). Ranked by relevance and checked live. ${STATUS_NOTE}`,
+    inputSchema: {
+      type: 'object',
+      required: ['text'],
+      properties: {
+        text: { type: 'string', description: 'e.g. "diagnostic code", "DIY home repair", "NCE"' },
+        kinds: { type: 'array', items: { type: 'string', enum: ['hack', 'split', 'family', 'word', 'acronym', 'affix', 'short'] }, description: 'Which kinds of idea. Default all.' },
+        extensions: FILTERS.extensions,
+        max_price: FILTERS.max_price,
+        max_renewal: FILTERS.max_renewal,
+        include_adult: FILTERS.include_adult,
+        sort: { type: 'string', enum: ['best', 'short', 'price', 'popular', 'say', 'alpha', 'tld', 'random'], description: 'Default best (relevance).' },
+        ...OUTPUT,
+      },
+    },
+  },
+  {
     name: 'check_domains',
     description: `Check specific names. Each entry is a domain ("ga.me") or a bare word ("taco"), which expands to every way a real extension can finish it (ta.co). Returns status, Cloudflare price and whether Cloudflare sells the extension. ${STATUS_NOTE}`,
     inputSchema: {
@@ -144,6 +162,15 @@ export async function startMcp() {
           o.maxPrice = null;
           if (!a.word_length && o.source === 'hacks') o.wordLen = [3, 10];
           if (!a.label_length && o.source !== 'hacks') o.labelLen = o.source === 'letters' ? [1, 2] : [2, 8];
+          out = await runSearch(env, o);
+          break;
+        }
+        case 'brainstorm_domains': {
+          const o = searchOpts(a, 'ideas');
+          o.text = String(a.text || '');
+          o.kinds = a.kinds;
+          o.sort = a.sort || 'best';
+          o.maxChecks = a.max_checks ?? 500;
           out = await runSearch(env, o);
           break;
         }

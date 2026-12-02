@@ -113,6 +113,7 @@ function shape(it, r) {
     // A premium name's price is the registry's, not the extension's standard price.
     price: r?.status === STATUS.PREMIUM && !r.price ? 'premium: only shown at Cloudflare checkout' : price.reg == null ? null : { first_year: price.reg, renewal: price.renew, ...(it.promo && !r?.price ? { promo: true } : {}) },
     commonness: it.z == null ? null : `${commonness(it.z)} (${(it.z / 10).toFixed(1)})`,
+    ...(it.kind ? { idea: it.kind } : {}),
     ...(it.extra ? { kind: 'name/slang' } : {}),
     ...(it.cf === false ? { cloudflare: 'not sold on Cloudflare' } : {}),
     ...(r?.cf ? { cloudflare: r.cf } : {}),

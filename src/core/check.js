@@ -184,7 +184,7 @@ export class HostGate {
  * @param {{get: Function, set: Function}} [opts.cache]
  * @param {typeof fetch} [opts.fetch]
  */
-export function createChecker({ dns, rdapBase, split, cf = null, cache = null, fetch: fetchImpl = globalThis.fetch, dnsConcurrency = 12, headers = {}, presets = HOST_PRESETS, backoffMs = 1500, gateKey = (host) => host }) {
+export function createChecker({ dns, rdapBase, split, cf = null, cache = null, fetch: fetchImpl = globalThis.fetch, dnsConcurrency = 12, headers = {}, presets = HOST_PRESETS, backoffMs = 1500, gateKey = (host) => host, snapshot = null }) {
   const dnsPool = new Pool(dnsConcurrency);
   const gates = new Map();
   const inflight = new Map();
@@ -238,6 +238,12 @@ export function createChecker({ dns, rdapBase, split, cf = null, cache = null, f
     }
     alive(ep);
     if (d === 'delegated') return { status: STATUS.TAKEN, via: 'dns' };
+    // Without live Cloudflare, a Cloudflare snapshot still knows premium and held-back names:
+    // no need to queue a rate-limited registry lookup for those.
+    const snap = !cf && snapshot ? snapshot.lookup(domain) : null;
+    if (snap === 'premium') return { status: STATUS.PREMIUM, via: 'cloudflare-snapshot', note: `Cloudflare marked it premium on ${snapshot.checked}; the price only shows at Cloudflare checkout` };
+    if (snap === 'unavailable') return { status: STATUS.RESERVED, via: 'cloudflare-snapshot', note: `Cloudflare said it can't be registered (${snapshot.checked})` };
+    if (snap === 'available') return { status: STATUS.AVAILABLE, via: 'cloudflare-snapshot', note: `Cloudflare offered it at the standard price on ${snapshot.checked}` };
     const base = rdapBase(tld);
     if (!base) {
       return d === 'nxdomain'
@@ -308,7 +314,9 @@ export function createChecker({ dns, rdapBase, split, cf = null, cache = null, f
         const hit = cache.get(domain);
         // With Cloudflare available, an old registry-only answer isn't good enough: it
         // can't tell premium from standard. A taken name stays taken either way.
-        const trusted = hit && (!cf || String(hit.via || '').startsWith('cloudflare') || hit.status === STATUS.TAKEN);
+        let trusted = hit && (!cf || String(hit.via || '').startsWith('cloudflare') || hit.status === STATUS.TAKEN);
+        // An old "unregistered" answer loses to a snapshot that knows the name is premium or held back.
+        if (trusted && !cf && snapshot && (hit.status === STATUS.OPEN || hit.status === STATUS.LIKELY) && snapshot.lookup(domain)) trusted = false;
         if (trusted && Date.now() - hit.at < (TTL[hit.status] || 0)) return { ...hit, cached: true };
       }
       if (inflight.has(domain)) return inflight.get(domain);

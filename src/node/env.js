@@ -9,6 +9,7 @@ import { parseWords } from '../core/words.js';
 import { parseTlds, parseRdap, splitDomain, tldInfo, rdapGroup } from '../core/tlds.js';
 import { createChecker, memoryCache, batcher, dohLookup } from '../core/check.js';
 import { loadCfConfig, cfCheck } from './cf.js';
+import { parseSnapshot } from '../core/snapshot.js';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CACHE_FILE = path.join(process.env.XDG_CACHE_HOME || path.join(os.homedir(), '.cache'), 'dotsmith', 'status.json');
@@ -18,8 +19,8 @@ let dataPromise;
 export function loadData() {
   dataPromise ||= (async () => {
     const read = (f) => readFile(path.join(ROOT, 'data', f), 'utf8');
-    const [w, t, r] = await Promise.all([read('words.dat'), read('tlds.json'), read('rdap.json')]);
-    return { words: parseWords(w), tlds: parseTlds(JSON.parse(t)), rdap: parseRdap(JSON.parse(r)) };
+    const [w, t, r, c] = await Promise.all([read('words.dat'), read('tlds.json'), read('rdap.json'), read('cf-status.json').catch(() => 'null')]);
+    return { words: parseWords(w), tlds: parseTlds(JSON.parse(t)), rdap: parseRdap(JSON.parse(r)), cf: parseSnapshot(JSON.parse(c)) };
   })();
   return dataPromise;
 }
@@ -88,6 +89,7 @@ export async function nodeChecker({ cf = 'auto', useCache = true } = {}) {
     cf: cfClient,
     cache,
     headers: { 'user-agent': UA },
+    snapshot: data.cf,
   });
   return { checker, data, cf: cfg, cache };
 }

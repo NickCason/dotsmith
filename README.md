@@ -8,7 +8,10 @@ dotsmith takes about 96,000 English words, ranked by how common they are, and sp
 
 - **Find hacks**: words whose ending is an extension. Filter by word length, letters before the dot, extensions, first-year and renewal price, how common the word is, and spelling (starts with, contains, regex).
 - **Browse an extension**: pick one (say `.ing`) and see what's open on it. Names can come from words that end in it, any dictionary word, every short letter combo, or a pattern like `CVCV`.
+- **Ideas**: type a phrase, some keywords, a brand or initials (in capitals), and get names seven ways: *hacks* of your words, their forms or the whole phrase (`dash` gives `dash.ing` via "dashing"), *phrase splits* where your last word is the extension (`diagnostic code` gives `diagnostic.codes`), *word families* (`dash` gives `slapda.sh`), *your words* on every extension, *initials*, *prefixes and suffixes* (`get…`, `…hq`) and *short forms*. Ranked by relevance and checked like everything else.
 - **Check names**: paste names. A bare word expands to every extension that finishes it (`taco` gives `ta.co`).
+
+Sort any list by best match (a blend of relevance, familiar word, well-known extension, length and price), most familiar word, shortest, cheapest, best-known extension, easiest to say, A to Z, extension, or shuffle.
 
 The same engine runs in the browser, as a CLI, and as an MCP server, so Claude can call it as a tool.
 
@@ -46,6 +49,8 @@ dotsmith browse ing -w 5-7 -z 3              # .ing: common 5-7 letter words tha
 dotsmith browse dev -s words -l 3-5          # dictionary words as the name: ember.dev ...
 dotsmith browse ing -s pattern --pattern CC  # every consonant pair + .ing
 dotsmith check ga.me spr.ing taco           # bare words expand to every split
+dotsmith ideas "diagnostic code"             # names from your own words, seven ways
+dotsmith ideas "DIY home repair" --kinds hack,split,family --sort say
 dotsmith tlds -p 15                          # Cloudflare extensions under $15
 dotsmith hacks -w 4-6 --json                 # machine-readable
 dotsmith hacks -w 5 --premium                # include registry-premium names (live mode)
@@ -59,7 +64,7 @@ Results are cached in `~/.cache/dotsmith/status.json` (taken: 3 days, open: 6 ho
 claude mcp add --scope user dotsmith -- node /path/to/dotsmith/bin/dotsmith.js mcp
 ```
 
-Tools: `find_domain_hacks`, `browse_extension`, `check_domains`, `list_extensions`. Each check call has a time budget (default 45 s). Names still waiting on a rate-limited registry come back as `likely` with a note.
+Tools: `find_domain_hacks`, `brainstorm_domains`, `browse_extension`, `check_domains`, `list_extensions`. Each check call has a time budget (default 45 s). Names still waiting on a rate-limited registry come back as `likely` with a note.
 
 ## Cloudflare live mode
 
@@ -74,6 +79,14 @@ The account comes from `$DOTSMITH_CF_ACCOUNT` / `$CLOUDFLARE_ACCOUNT_ID` or `~/.
 What it found on 2026-12-02: no 4- or 5-letter word hack on any Cloudflare extension was available at the standard price. Every unregistered one was registry-premium. Standard-price hacks start at 6-7 letters (`endu.red`, `wail.ing`, `minib.us`).
 
 `node scripts/update-tlds.mjs --cf` also refreshes the extension list and standard prices straight from Cloudflare.
+
+### Premium prices
+
+Cloudflare's API tells you a name is premium (`reason: domain_premium`) but never how much it costs. `domain-check` returns pricing only for standard names, `domain-search` doesn't list premium ones, and `GET /registrar/domains/{name}` returns only the name. Only Cloudflare's signed-in checkout shows a premium price, and the same price applies at every registrar (the registry sets it). dotsmith shows premium names as **premium · price at checkout** and never quotes the extension's standard price for them.
+
+### Snapshot for the public site
+
+A browser can't hold a Cloudflare token, so the public site reads `data/cf-status.json`: the names Cloudflare called premium or unavailable, from `node scripts/cf-snapshot.mjs --max-len 10` run with a token (every hack candidate of 3-10 letters, about 10k names, ~18 minutes at Cloudflare's rate limit). With it, premium names show as premium on the public site too, and those names skip the slow registry lookup.
 
 ## Run the web app locally
 
@@ -90,6 +103,7 @@ Served this way, the page sends its checks through the local server (and so thro
 | `data/words.dat` | [SCOWL](http://wordlist.aspell.net/) sizes 10-70 via [`wordlist-english`](https://www.npmjs.com/package/wordlist-english), ranked by [wordfreq](https://github.com/rspeer/wordfreq) Zipf frequency; plus frequent names, places and slang (off by default) | `python3 scripts/build-words.py` (needs `pip install wordfreq`) |
 | `data/tlds.json` | Cloudflare at-cost prices from [cfdomainpricing.com](https://cfdomainpricing.com/prices.json); RDAP servers from [IANA](https://data.iana.org/rdap/dns.json) | `node scripts/update-tlds.mjs` (weekly in CI) |
 | `data/rdap.json` | every delegated TLD and its RDAP server, for extensions Cloudflare doesn't sell | same |
+| `data/cf-status.json` | premium / unavailable flags from Cloudflare's authoritative check, for every hack candidate of 3-10 letters | `node scripts/cf-snapshot.mjs --max-len 10` (needs the token) |
 
 IANA's CDN served a truncated `dns.json` on 2026-12-02. The updater fetches with a cache-busting query and keeps the last good copy if parsing fails.
 
