@@ -116,7 +116,7 @@ function shape(it, r) {
     ...(it.kind ? { idea: it.kind } : {}),
     ...(it.extra ? { kind: 'name/slang' } : {}),
     ...(it.cf === false ? { cloudflare: 'not sold on Cloudflare' } : {}),
-    ...(r?.cf ? { cloudflare: r.cf } : {}),
+    ...(r?.cf ? { cloudflare: { 'not-sold': 'not sold on Cloudflare', 'dashboard-only': 'buy in the Cloudflare dashboard' }[r.cf] || r.cf } : {}),
     ...(it.note ? { eligibility: it.note } : {}),
     ...(r?.note ? { note: r.note } : {}),
     ...(unconfirmedShort ? { hint: it.label.length === 1 ? '1-letter names are usually reserved or premium' : '2-letter names are often premium-priced' } : {}),
